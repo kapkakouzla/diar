@@ -2235,6 +2235,111 @@ h1,h2,h3{color:var(--text)}
 @media(prefers-reduced-motion:reduce){
   .collapse-body,[data-collapse].is-collapsed>.collapse-body,.collapse-btn svg{transition:none}
 }
+
+/* --- 2.7: obálky jako z videa — bankovky trčí z otevřené obálky --- */
+.envelope{padding-top:0;overflow:hidden;
+  background:radial-gradient(circle at 18% 8%,rgba(255,255,255,.55),transparent 46%),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 7px,transparent 7px 14px),
+  linear-gradient(180deg,color-mix(in srgb,var(--env) 38%,#fff),var(--env))}
+.envelope::before{content:"";position:absolute;top:0;left:7%;right:7%;height:82px;z-index:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--env-dark) 46%,#fff),color-mix(in srgb,var(--env-dark) 72%,#fff));
+  clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.6}
+.envelope.env-closed::before{display:none}
+.env-bills{top:15px;left:0;right:0;height:80px;z-index:1;display:block}
+.env-bill{position:absolute;left:50%;top:0;width:106px;height:59px;margin-left:-53px;border-radius:7px;
+  display:block;text-align:left;animation:none;box-shadow:0 5px 10px rgba(70,45,20,.30),inset 0 0 0 2px rgba(255,255,255,.55);
+  transition:margin-top .35s cubic-bezier(.3,1.3,.4,1),transform .5s cubic-bezier(.3,1.3,.4,1);transform-origin:50% 108%}
+.env-bill i{position:absolute;top:5px;left:8px;font-style:normal;font-family:var(--font-head);font-weight:800;font-size:.82rem;letter-spacing:.02em}
+.env-bill::before{content:"";position:absolute;right:9px;top:9px;width:27px;height:40px;border-radius:50%;
+  background:radial-gradient(circle at 50% 34%,rgba(255,255,255,.62) 0 26%,transparent 27%),radial-gradient(ellipse at 50% 78%,rgba(90,55,25,.26) 0 34%,transparent 35%),rgba(255,255,255,.26);
+  box-shadow:inset 0 0 0 1.6px rgba(90,55,25,.35)}
+.env-bill::after{content:"";position:absolute;left:9px;bottom:9px;width:44px;height:17px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,rgba(90,55,25,.38) 0 2px,transparent 2px 6px)}
+.env-bill.b3 i{left:auto;right:8px}
+.env-bill.b1{z-index:1;color:#7a2440;border:2px solid #b84a6e;
+  background:linear-gradient(135deg,#f7c9d4,#e58aa5 55%,#d96a8c);
+  transform:rotate(-14deg) translate(-37px,calc(var(--bill-y,0px) + 9px))}
+.env-bill.b2{z-index:3;color:#4a2a6e;border:2px solid #7a5fc0;
+  background:linear-gradient(135deg,#e3d3f7,#b48ce0 55%,#9a6bff);
+  transform:rotate(-2deg) translate(0,var(--bill-y,0px))}
+.env-bill.b3{z-index:2;color:#14524a;border:2px solid #2e8c7a;
+  background:linear-gradient(135deg,#c9ecdf,#7fc9ae 55%,#3ecf9e);
+  transform:rotate(13deg) translate(37px,calc(var(--bill-y,0px) + 9px))}
+.envelope:hover .env-bill{margin-top:-7px}
+.env-flap{margin-top:80px;height:84px;z-index:2;opacity:1;
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(118deg,rgba(255,255,255,.28),transparent 42%),
+  linear-gradient(242deg,rgba(0,0,0,.13),transparent 42%),
+  linear-gradient(180deg,color-mix(in srgb,var(--env-dark) 80%,#fff),var(--env-dark));
+  filter:drop-shadow(0 -4px 5px rgba(70,40,18,.28))}
+.envelope.env-closed .env-flap{margin-top:0;height:98px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env-seal{top:108px;z-index:4}
+.envelope.env-closed .env-seal{top:76px}
+.env-stamp{top:90px;z-index:4}
+.env-del{top:90px;z-index:5}
+.envelope.env-closed .env-stamp,.envelope.env-closed .env-del{top:14px}
+.env-body{padding:16px 16px 14px}
+@media(max-width:400px){.env-bill{width:96px;height:54px;margin-left:-48px}
+  .env-bill.b1{transform:rotate(-14deg) translate(-32px,calc(var(--bill-y,0px) + 9px))}
+  .env-bill.b3{transform:rotate(13deg) translate(32px,calc(var(--bill-y,0px) + 9px))}}
+
+/* --- 2.7: narozeniny, svátky, filmy, dárky, projekty --- */
+.quick-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.celebrate-banner{border:2px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:24px;
+  padding:14px 16px;margin-bottom:14px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--gold-bg) 42%,var(--surface)),color-mix(in srgb,var(--pink) 26%,var(--surface)))}
+.celebrate-banner.today-glow{animation:celebGlow 2.2s ease-in-out infinite}
+@keyframes celebGlow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold-bg) 0%,transparent)}
+  50%{box-shadow:0 0 22px 4px color-mix(in srgb,var(--gold-bg) 65%,transparent)}}
+.nameday-pill{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:.95rem;
+  background:color-mix(in srgb,var(--surface) 82%,transparent);border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:999px;padding:7px 13px;margin:2px 6px 8px 0}
+.celeb-row{display:flex;gap:11px;align-items:center;padding:10px 2px;border-bottom:1.5px dashed var(--border)}
+.celeb-row:last-child{border-bottom:none}
+.celeb-date{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;text-align:center;
+  background:color-mix(in srgb,var(--gold-bg) 38%,var(--surface));border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  font-family:var(--font-head);font-weight:800;line-height:1.05}
+.celeb-date small{display:block;font-size:.66rem;color:var(--dim);font-weight:800}
+.celeb-row.is-today{background:color-mix(in srgb,var(--gold-bg) 22%,transparent);border-radius:16px;padding-left:8px;padding-right:8px}
+.when-pill{flex:none;font-weight:900;font-size:.78rem;border-radius:999px;padding:5px 10px;
+  background:var(--surface2);border:1.5px solid var(--border);color:var(--dim)}
+.when-pill.now{background:var(--gold-bg);color:var(--on-gold);border-color:transparent}
+.cal-day.has-bday{box-shadow:inset 0 0 0 2.5px var(--gold-bg),0 0 10px color-mix(in srgb,var(--gold-bg) 70%,transparent)}
+.wday.has-bday{box-shadow:inset 0 0 0 2.5px var(--gold-bg),0 0 12px color-mix(in srgb,var(--gold-bg) 60%,transparent);border-radius:20px}
+.wday-cake{display:block;font-size:.95rem;line-height:1.15;min-height:1.1em}
+.ddot.bday{width:9px;height:9px;background:var(--gold-bg);box-shadow:0 0 0 1.5px var(--gold),0 0 7px var(--gold-bg)}
+.year-cell.bday{outline:2px solid var(--gold);outline-offset:-1px}
+.check-row{display:flex;gap:9px;align-items:center;font-weight:800;margin:12px 0 2px;cursor:pointer}
+.check-row input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.movie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+@media(max-width:640px){.movie-grid{grid-template-columns:repeat(2,1fr)}}
+.movie-card{display:flex;flex-direction:column;gap:7px;min-width:0}
+.movie-poster{position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:12px 11px;
+  box-shadow:0 8px 18px rgba(50,30,15,.28),inset 0 0 0 2px rgba(255,255,255,.28)}
+.movie-poster::before{content:"";position:absolute;top:0;bottom:0;left:0;width:13px;
+  background:radial-gradient(circle at 50% 9px,rgba(255,255,255,.9) 3px,transparent 3.6px);background-size:13px 19px;background-repeat:repeat-y;opacity:.75}
+.movie-poster::after{content:"★";position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:4.6rem;color:rgba(255,255,255,.20);line-height:1}
+.movie-poster .mp-icon{position:absolute;top:10px;right:11px;font-size:1.55rem;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.movie-poster .mp-title{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.06rem;line-height:1.2;
+  text-shadow:0 2px 5px rgba(0,0,0,.55);word-break:break-word;padding-left:9px}
+.movie-poster .mp-where{font-size:.76rem;font-weight:800;opacity:.94;padding-left:9px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.movie-poster .mp-del{position:absolute;top:6px;left:16px;width:32px;height:32px;border:none;border-radius:11px;
+  background:rgba(255,255,255,.82);font-size:.9rem;display:grid;place-items:center;cursor:pointer}
+.movie-stars{display:flex;gap:1px}
+.movie-stars button{border:none;background:transparent;font-size:1.12rem;line-height:1;padding:3px 2px;cursor:pointer;color:var(--border)}
+.movie-stars button.on{color:var(--gold)}
+.status-btn{border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;
+  padding:6px 11px;font:inherit;font-weight:900;font-size:.8rem;cursor:pointer;min-height:34px}
+.status-btn.done{background:color-mix(in srgb,var(--accent2) 24%,var(--surface));border-color:transparent}
+.list-row{display:flex;gap:11px;align-items:flex-start;padding:11px 2px;border-bottom:1.5px dashed var(--border)}
+.list-row:last-child{border-bottom:none}
+.list-ic{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:1.3rem;
+  background:var(--surface2);border:1.5px solid var(--border)}
+.next-step{font-weight:900;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.celebrate-banner.today-glow{animation:none}
+  .env-bill{transition:none}.envelope:hover .env-bill{margin-top:0}}
+
 </style>
 
 </head>
@@ -2288,10 +2393,17 @@ var IMG = {
    mezi lidmi nikdy nepromíchají.
    ============================================================ */
 var LS_KEY = "den-po-dni-v1";
-var APP_VERSION = "2.6";
+var APP_VERSION = "2.7";
 /* E-mail, na který chodí hodnocení od kupujících. */
 var REVIEW_EMAIL = "Anna.simonova941@gmail.com";
 var CHANGELOG = [
+  {version:"2.7", items:[
+    {icon:"✉️", text:"<b>Obálky jako z videa</b> — bankovky teď doopravdy trčí z otevřené obálky a s ubývajícími penězi se do ní pomalu schovávají. Když je prázdná, obálka se zavře."},
+    {icon:"🎂", text:"<b>Narozeniny, výročí a svátky</b> — v záložce Týden si zapíšeš narozeniny i výročí blízkých. Ten den ti na hlavní straně i v kalendáři krásně zasvítí, ať na nikoho nezapomeneš. Na hlavní straně navíc uvidíš, kdo má dnes svátek."},
+    {icon:"🎬", text:"<b>Filmy a seriály na Poličce</b> — vedle knih teď stojí i filmové plakáty: co chceš vidět, na co právě koukáš a co už máš za sebou, s hvězdičkami."},
+    {icon:"🎁", text:"<b>Nápady na dárky</b> — v Penězích si zapíšeš komu, co a za kolik, a odškrtneš, co už je koupené nebo darované."},
+    {icon:"🚀", text:"<b>Projekty a sociální sítě</b> — na Poličce máš seznam projektů a nápadů na sítě i s dalším krokem, ať se nic neztratí."}
+  ]},
   {version:"2.6", items:[
     {icon:"📲", text:"<b>Diář jako opravdová aplikace</b> — tlačítkem Přidat na plochu (hned na začátku i v nastavení) si diář přidáš na plochu telefonu jako aplikaci: otevírá se na celou obrazovku, bez adresního řádku prohlížeče, s ikonou Semínka a funguje i bez internetu."}
   ]},
@@ -2698,6 +2810,81 @@ var MONEY_CATS = [
 var SYMPTOMS = ["Křeče","Bolest hlavy","Bolest zad","Únava","Citlivá prsa","Akné","Chutě na sladké","Citlivost","Nálada jako na houpačce","Nadýmání"];
 var FLOWS = [{id:"spineni",label:"Špinění"},{id:"slaba",label:"Slabá"},{id:"stredni",label:"Střední"},{id:"silna",label:"Silná"}];
 var BOOK_COLORS = ["#c25436","#5e8c50","#7a5fc0","#2e7d9b","#d14d78","#c98a3d","#4a7a8c","#8c5a7a","#b84a4a","#5a7a4a"];
+/* Český kalendář svátků (jmenin) — jméno pro každý den v roce.
+   U státních svátků je místo jména název svátku. */
+var NAMEDAYS=[
+"Nový rok,Karina,Radmila,Diana,Dalimil,Tři králové,Vilma,Čestmír,Vladan,Břetislav,Bohdana,Pravoslav,Edita,Radovan,Alice,Ctirad,Drahoslav,Vladislav,Doubravka,Ilona,Běla,Slavomír,Zdeněk,Milena,Miloš,Zora,Ingrid,Otýlie,Zdislava,Robin,Marika",
+"Hynek,Nela,Blažej,Jarmila,Dobromila,Vanda,Veronika,Milada,Apolena,Mojmír,Božena,Slavěna,Věnceslav,Valentýn,Jiřina,Ljuba,Miloslava,Gizela,Patrik,Oldřich,Lenka,Petr,Svatopluk,Matěj,Liliana,Dorota,Alexandr,Lumír,Horymír",
+"Bedřich,Anežka,Kamil,Stela,Kazimír,Miroslav,Tomáš,Gabriela,Františka,Viktorie,Anděla,Řehoř,Růžena,Rút a Matylda,Ida,Elena,Vlastimil,Eduard,Josef,Světlana,Radek,Leona,Ivona,Gabriel,Marián,Emanuel,Dita,Soňa,Taťána,Arnošt,Kvido",
+"Hugo,Erika,Richard,Ivana,Miroslava,Vendula,Heřman,Ema,Dušan,Darja,Izabela,Julius,Aleš,Vincenc,Anastázie,Irena,Rudolf,Valérie,Rostislav,Marcela,Alexandra,Evženie,Vojtěch,Jiří,Marek,Oto,Jaroslav,Vlastislav,Robert,Blahoslav",
+"Svátek práce,Zikmund,Alexej,Květoslav,Klaudie,Radoslav,Stanislav,Den vítězství,Ctibor,Blažena,Svatava,Pankrác,Servác,Bonifác,Žofie,Přemysl,Aneta,Nataša,Ivo,Zbyšek,Monika,Emil,Vladimír,Jana,Viola,Filip,Valdemar,Vilém,Maxmilián,Ferdinand,Kamila",
+"Laura,Jarmil,Tamara,Dalibor,Dobroslav,Norbert,Iveta,Medard,Stanislava,Gita,Bruno,Antonie,Antonín,Roland,Vít,Zbyněk,Adolf,Milan,Leoš,Květa,Alois,Pavla,Zdeňka,Jan,Ivan,Adriana,Ladislav,Lubomír,Petr a Pavel,Šárka",
+"Jaroslava,Patricie,Radomír,Prokop,Cyril a Metoděj,Den upálení Mistra Jana Husa,Bohuslava,Nora,Drahoslava,Libuše,Olga,Bořek,Markéta,Karolína,Jindřich,Luboš,Martina,Drahomíra,Čeněk,Ilja,Vítězslav,Magdaléna,Libor,Kristýna,Jakub,Anna,Věroslav,Viktor,Marta,Bořivoj,Ignác",
+"Oskar,Gustav,Miluše,Dominik,Kristián,Oldřiška,Lada,Soběslav,Roman,Vavřinec,Zuzana,Klára,Alena,Alan,Hana,Jáchym,Petra,Helena,Ludvík,Bernard,Johana,Bohuslav,Sandra,Bartoloměj,Radim,Luděk,Otakar,Augustýn,Evelína,Vladěna,Pavlína",
+"Linda a Samuel,Adéla,Bronislav,Jindřiška,Boris,Boleslav,Regína,Mariana,Daniela,Irma,Denisa,Marie,Lubor,Radka,Jolana,Ludmila,Naděžda,Kryštof,Zita,Oleg,Matouš,Darina,Berta,Jaromír,Zlata,Andrea,Jonáš,Václav,Michal,Jeroným",
+"Igor,Olívie,Bohumil,František,Eliška,Hanuš,Justýna,Věra,Štefan,Marina,Andrej,Marcel,Renáta,Agáta,Tereza,Havel,Hedvika,Lukáš,Michaela,Vendelín,Brigita,Sabina,Teodor,Nina,Beáta,Erik,Šarlota,Den vzniku samostatného československého státu,Silvie,Tadeáš,Štěpánka",
+"Felix,Památka zesnulých,Hubert,Karel,Miriam,Liběna,Saskie,Bohumír,Bohdan,Evžen,Martin,Benedikt,Tibor,Sáva,Leopold,Otmar,Mahulena,Romana,Alžběta,Nikola,Albert,Cecílie,Klement,Emílie,Kateřina,Artur,Xenie,René,Zina,Ondřej",
+"Iva,Blanka,Svatoslav,Barbora,Jitka,Mikuláš,Ambrož,Květoslava,Vratislav,Julie,Dana,Simona,Lucie,Lýdie,Radana,Albína,Daniel,Miloslav,Ester,Dagmar,Natálie,Šimon,Vlasta,Adam a Eva,Boží hod vánoční,Štěpán,Žaneta,Bohumila,Judita,David,Silvestr"
+].map(function(s){return s.split(",");});
+var NAMEDAY_HOLIDAYS={"Nový rok":1,"Tři králové":1,"Svátek práce":1,"Den vítězství":1,
+  "Cyril a Metoděj":1,"Den upálení Mistra Jana Husa":1,
+  "Den vzniku samostatného československého státu":1,"Památka zesnulých":1,"Boží hod vánoční":1};
+function namedayFor(k){
+  var p=k.split("-"), name=(NAMEDAYS[+p[1]-1]||[])[+p[2]-1]||"";
+  return {name:name,holiday:!!NAMEDAY_HOLIDAYS[name]};
+}
+function namedayText(k){
+  var nd=namedayFor(k); if(!nd.name) return "";
+  return nd.holiday?("🎉 Dnes je "+nd.name):("🌸 Dnes má svátek "+nd.name);
+}
+/* Narozeniny, výročí, svátky blízkých a jiné události, které se
+   opakují každý rok. Den 29. 2. se v nepřestupném roce slaví 28. 2. */
+var CELEB_KINDS={narozeniny:{icon:"🎂",label:"Narozeniny"},vyroci:{icon:"💛",label:"Výročí"},
+  svatek:{icon:"🌸",label:"Svátek"},udalost:{icon:"📌",label:"Událost"}};
+function celebList(){ return (typeof S!=="undefined"&&S.birthdays)||[]; }
+function isLeap(y){ return (y%4===0&&y%100!==0)||y%400===0; }
+function celebDayInYear(c,y){
+  var d=c.day; if(c.month===2&&d===29&&!isLeap(y)) d=28;
+  return new Date(y,c.month-1,d);
+}
+function celebOn(k){
+  var d=parseKey(k);
+  return celebList().filter(function(c){
+    var cd=celebDayInYear(c,d.getFullYear());
+    return cd.getMonth()===d.getMonth()&&cd.getDate()===d.getDate();
+  });
+}
+function celebNext(c,fromKey){
+  var from=parseKey(fromKey||todayKey()), d=celebDayInYear(c,from.getFullYear());
+  if(d<from) d=celebDayInYear(c,from.getFullYear()+1);
+  return {date:dkey(d),diff:Math.round((d-from)/86400000),
+    age:(c.year&&c.kind==="narozeniny")?(d.getFullYear()-c.year):null};
+}
+function celebWhen(diff){
+  if(diff===0) return "dnes! 🎉";
+  if(diff===1) return "zítra";
+  if(diff<7) return "za "+diff+" "+(diff<5?"dny":"dní");
+  if(diff===7) return "za týden";
+  if(diff<31) return "za "+diff+" dní";
+  return "za "+Math.round(diff/30.4)+" měs.";
+}
+function celebSorted(){
+  return celebList().map(function(c){return {c:c,next:celebNext(c)};})
+    .sort(function(a,b){return a.next.diff-b.next.diff||a.c.name.localeCompare(b.c.name,"cs");});
+}
+function celebLine(c,next){
+  var kind=CELEB_KINDS[c.kind]||CELEB_KINDS.narozeniny;
+  return kind.icon+" "+c.name+(next&&next.age&&next.age>0?" ("+next.age+" let)":"");
+}
+/* Filmy, dárky, projekty — popisky stavů. */
+var MOVIE_STATUS={chci:"🔖 Chci vidět",koukam:"🍿 Koukám",videla:"✅ Viděla jsem"};
+var GIFT_STATUS={napad:"💡 Nápad",koupeno:"🛍️ Koupeno",darovano:"🎁 Darováno"};
+var PROJECT_KINDS={projekt:{icon:"🚀",label:"Projekt"},instagram:{icon:"📸",label:"Instagram"},
+  tiktok:{icon:"🎵",label:"TikTok"},facebook:{icon:"👍",label:"Facebook"},
+  site:{icon:"🌐",label:"Sociální sítě"},napad:{icon:"💡",label:"Nápad"}};
+var PROJECT_STATUS={napad:"💡 Nápad",rozpracovano:"🌱 Rozpracováno",hotovo:"✅ Hotovo"};
+function cycleStatus(cur,order){ var i=order.indexOf(cur); return order[(i+1)%order.length]; }
+
 var MONTHS = ["Leden","Únor","Březen","Duben","Květen","Červen","Červenec","Srpen","Září","Říjen","Listopad","Prosinec"];
 var MONTHS_GEN = ["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
 var DAYS = ["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
@@ -2717,7 +2904,7 @@ function defaultState(){
     rituals:RITUAL_PRESETS.slice(0,4).map(function(r){return {id:uid(),name:r.name,icon:r.icon};}),
     days:{}, journal:[], tasks:[], money:[], envelopes:[], cycle:{}, customMoods:[],
     fitness:{goalWeight:null,heightCm:null,weeklyGoalMin:150,weights:[],workouts:[]},
-    books:[], dreams:[], events:[]
+    books:[], dreams:[], events:[], birthdays:[], movies:[], gifts:[], projects:[]
   };
 }
 var S;
@@ -3925,6 +4112,45 @@ Object.assign(I18N_EN,{
 "Tečky: zápis · plán · úkol · radosti · věta dne.":"Dots: entry · plan · task · joys · sentence of the day."
 });
 
+
+/* 2.7: překlady nových stránek (svátky zůstávají podle českého kalendáře). */
+Object.assign(I18N_SK,{
+"Dnes má svátek":"Dnes má meniny","Dnes je":"Dnes je","zítra:":"zajtra:",
+"🎂 Narozeniny a výročí":"🎂 Narodeniny a výročia","🎬 Filmy":"🎬 Filmy","🎁 Dárky":"🎁 Darčeky",
+"🚀 Projekty a sítě":"🚀 Projekty a siete","Narozeniny, výročí a události":"Narodeniny, výročia a udalosti",
+"Filmy a seriály":"Filmy a seriály","Nápady na dárky":"Nápady na darčeky","Projekty a sociální sítě":"Projekty a sociálne siete",
+"Narozeniny":"Narodeniny","Výročí":"Výročie","Svátek":"Meniny","Událost":"Udalosť","Jiná událost":"Iná udalosť",
+"Jméno / název":"Meno / názov","Co to je":"Čo to je","Datum (s rokem)":"Dátum (s rokom)",
+"Rok nevím / věk nepočítat":"Rok neviem / vek nepočítať","Přidat do kalendáře 🎂":"Pridať do kalendára 🎂",
+"Dnes má narozeniny":"Dnes má narodeniny","Blíží se:":"Blíži sa:","dnes! 🎉":"dnes! 🎉","zítra":"zajtra",
+"🔖 Chci vidět":"🔖 Chcem vidieť","🍿 Koukám":"🍿 Pozerám","✅ Viděla jsem":"✅ Videla som","✅ Viděla":"✅ Videla",
+"Název filmu / seriálu":"Názov filmu / seriálu","Druh":"Druh","Stav":"Stav","Kde kouknout (volitelné)":"Kde pozrieť (voliteľné)",
+"Přidat na plakátovou zeď 🎬":"Pridať na plagátovú stenu 🎬","Komu":"Komu","Co":"Čo","Příležitost":"Príležitosť",
+"💡 Nápad":"💡 Nápad","🛍️ Koupeno":"🛍️ Kúpené","🎁 Darováno":"🎁 Darované","Zapsat nápad na dárek 🎁":"Zapísať nápad na darček 🎁",
+"Další krok":"Ďalší krok","Další krok:":"Ďalší krok:","Název projektu / nápadu":"Názov projektu / nápadu",
+"🌱 Rozpracováno":"🌱 Rozpracované","✅ Hotovo":"✅ Hotovo","Zapsat projekt 🚀":"Zapísať projekt 🚀",
+"Bankovky vykukují z obálky. ✉️":"Bankovky vykúkajú z obálky. ✉️",
+"Knihy, filmy a seriály, projekty a nápady na sítě, tvoje sny a cíle.":"Knihy, filmy a seriály, projekty a nápady na siete, tvoje sny a ciele."
+});
+Object.assign(I18N_EN,{
+"Dnes má svátek":"Today is the name day of","Dnes je":"Today is","zítra:":"tomorrow:",
+"🎂 Narozeniny a výročí":"🎂 Birthdays & anniversaries","🎬 Filmy":"🎬 Movies","🎁 Dárky":"🎁 Gifts",
+"🚀 Projekty a sítě":"🚀 Projects & socials","Narozeniny, výročí a události":"Birthdays, anniversaries & events",
+"Filmy a seriály":"Movies & series","Nápady na dárky":"Gift ideas","Projekty a sociální sítě":"Projects & social media",
+"Narozeniny":"Birthday","Výročí":"Anniversary","Svátek":"Name day","Událost":"Event","Jiná událost":"Other event",
+"Jméno / název":"Name / title","Co to je":"What is it","Datum (s rokem)":"Date (with year)",
+"Rok nevím / věk nepočítat":"I don't know the year / don't count age","Přidat do kalendáře 🎂":"Add to calendar 🎂",
+"Dnes má narozeniny":"Birthday today","Blíží se:":"Coming up:","dnes! 🎉":"today! 🎉","zítra":"tomorrow",
+"🔖 Chci vidět":"🔖 Want to watch","🍿 Koukám":"🍿 Watching","✅ Viděla jsem":"✅ Watched","✅ Viděla":"✅ Watched",
+"Název filmu / seriálu":"Movie / series title","Druh":"Type","Stav":"Status","Kde kouknout (volitelné)":"Where to watch (optional)",
+"Přidat na plakátovou zeď 🎬":"Add to the poster wall 🎬","Komu":"For whom","Co":"What","Příležitost":"Occasion",
+"💡 Nápad":"💡 Idea","🛍️ Koupeno":"🛍️ Bought","🎁 Darováno":"🎁 Given","Zapsat nápad na dárek 🎁":"Save gift idea 🎁",
+"Další krok":"Next step","Další krok:":"Next step:","Název projektu / nápadu":"Project / idea title",
+"🌱 Rozpracováno":"🌱 In progress","✅ Hotovo":"✅ Done","Zapsat projekt 🚀":"Save project 🚀",
+"Bankovky vykukují z obálky. ✉️":"The banknotes are peeking out of the envelope. ✉️",
+"Knihy, filmy a seriály, projekty a nápady na sítě, tvoje sny a cíle.":"Books, movies and series, projects and social ideas, your dreams and goals."
+});
+
 /* ---------- UI stav ---------- */
 var ui = {
   tab:"dnes", weekOffset:0, statsMode:"tyden",
@@ -3943,7 +4169,7 @@ var ui = {
        {x:65,y:72,angle:172,w:27,speedMul:.86,tx:null,ty:null},
        {x:43,y:85,angle:-18,w:24,speedMul:1.14,tx:null,ty:null}],
   koiReturn:null,
-  newsShown:false, reviewStars:0
+  newsShown:false, reviewStars:0, movieFilter:"vse"
 };
 var TABS=[
   {id:"dnes",label:"Dnes",icon:"🌱"},
@@ -4345,6 +4571,155 @@ function moodFaceSVG(id){
   if(!faces[id]) return null;
   return '<svg viewBox="0 0 48 48" aria-hidden="true">'+faces[id]+'</svg>';
 }
+
+/* ---------- narozeniny, svátky, filmy, dárky, projekty (2.7) ---------- */
+function quickLinksHTML(){
+  return '<div class="quick-links" aria-label="Rychlé odkazy">'
+    +'<button class="chip" data-action="goto-section" data-tab="tyden" data-section="sec-narozeniny" data-collapse-key="tyden-narozeniny">🎂 Narozeniny a výročí</button>'
+    +'<button class="chip" data-action="goto-section" data-tab="policka" data-section="sec-filmy" data-collapse-key="policka-filmy">🎬 Filmy</button>'
+    +'<button class="chip" data-action="goto-section" data-tab="penize" data-section="sec-darky" data-collapse-key="penize-darky">🎁 Dárky</button>'
+    +'<button class="chip" data-action="goto-section" data-tab="policka" data-section="sec-projekty" data-collapse-key="policka-projekty">🚀 Projekty a sítě</button>'
+    +'</div>';
+}
+function celebrateHTML(){
+  var k=todayKey(), today=celebOn(k);
+  var soon=celebSorted().filter(function(x){return x.next.diff>0&&x.next.diff<=14;}).slice(0,3);
+  var nd=namedayText(k), tm=namedayFor(dkey(addDays(new Date(),1)));
+  var html='<div class="celebrate-banner'+(today.length?" today-glow":"")+'">';
+  if(nd) html+='<span class="nameday-pill">'+esc(nd)+'</span>';
+  if(tm.name) html+='<span class="small dim" style="font-weight:800;display:inline-block;white-space:nowrap">zítra: '+esc(tm.name)+'</span>';
+  if(today.length){
+    html+=today.map(function(c){
+      var kind=CELEB_KINDS[c.kind]||CELEB_KINDS.narozeniny, nx=celebNext(c);
+      return '<p style="margin:6px 0 0;font-size:1.12rem;font-weight:900">'+kind.icon+" Dnes má "
+        +(c.kind==="narozeniny"?"narozeniny":c.kind==="svatek"?"svátek":kind.label.toLowerCase())
+        +": "+esc(c.name)+(nx.age&&nx.age>0?" — "+nx.age+" let":"")+" 🎉</p>"
+        +(c.note?'<p class="small" style="margin:3px 0 0;font-weight:700">'+esc(c.note)+'</p>':"");
+    }).join("");
+  }
+  if(soon.length){
+    html+='<p class="small" style="margin:8px 0 0;font-weight:800">Blíží se: '
+      +soon.map(function(x){return esc(celebLine(x.c,x.next))+" ("+celebWhen(x.next.diff)+")";}).join(" · ")+'</p>';
+  }
+  if(!today.length&&!soon.length&&!celebList().length){
+    html+='<p class="small" style="margin:6px 0 0;font-weight:700">Zapíšeš si narozeniny blízkých v záložce Týden a ten den ti tady krásně zasvítí. 🎂</p>';
+  }
+  return html+'</div>';
+}
+function birthdaysCardHTML(){
+  var list=celebSorted();
+  var rows=list.length?list.map(function(x){
+    var c=x.c, kind=CELEB_KINDS[c.kind]||CELEB_KINDS.narozeniny;
+    return '<div class="celeb-row'+(x.next.diff===0?" is-today":"")+'">'
+      +'<span class="celeb-date"><span>'+c.day+".<small>"+MONTHS_GEN[c.month-1]+"</small></span></span>"
+      +'<div style="flex:1;min-width:0"><b>'+kind.icon+" "+esc(c.name)+'</b>'
+      +'<div class="small dim" style="font-weight:700">'+kind.label
+      +(x.next.age&&x.next.age>0?" · oslaví "+x.next.age+" let":"")
+      +(c.note?" · "+esc(c.note):"")+'</div></div>'
+      +'<span class="when-pill'+(x.next.diff<=7?" now":"")+'">'+celebWhen(x.next.diff)+'</span>'
+      +'<button class="x-btn" data-action="del-celeb" data-id="'+esc(c.id)+'" aria-label="Smazat '+esc(c.name)+'">🗑️</button></div>';
+  }).join(""):'<div class="empty"><span class="big">🎂</span>Zatím tu nikdo není. Přidej třeba babičku — a v její den ti diář zasvítí.</div>';
+  return '<div class="card" id="sec-narozeniny" data-collapse="tyden-narozeniny"><h3>🎂 Narozeniny, výročí a události ('+list.length+')</h3>'
+    +'<p class="small dim" style="margin:0 0 8px">Opakují se každý rok. V ten den svítí na hlavní straně i v kalendáři, 14 dní předem se ukážou jako „blíží se“.</p>'
+    +rows
+    +'<label class="lbl">Jméno / název</label><input type="text" id="celebName" placeholder="Třeba Babička, Máma, Výročí svatby…">'
+    +'<div style="display:grid;grid-template-columns:1.15fr .85fr;gap:10px"><div><label class="lbl">Co to je</label>'
+    +'<select id="celebKind"><option value="narozeniny">🎂 Narozeniny</option><option value="vyroci">💛 Výročí</option>'
+    +'<option value="svatek">🌸 Svátek</option><option value="udalost">📌 Jiná událost</option></select></div>'
+    +'<div><label class="lbl">Datum (s rokem)</label><input type="date" id="celebDate" value="'+todayKey()+'"></div></div>'
+    +'<label class="check-row"><input type="checkbox" id="celebNoYear"> Rok nevím / věk nepočítat</label>'
+    +'<label class="lbl">Poznámka (volitelná)</label><input type="text" id="celebNote" placeholder="Třeba: miluje růže, zavolat ráno…">'
+    +'<button class="btn btn-main" data-action="add-celeb" style="width:100%;margin-top:14px">Přidat do kalendáře 🎂</button></div>';
+}
+function moviesCardHTML(){
+  var all=(S.movies||[]).slice();
+  var f=ui.movieFilter||"vse";
+  var list=all.filter(function(m){return f==="vse"||m.status===f;});
+  var counts={chci:0,koukam:0,videla:0};
+  all.forEach(function(m){ if(counts[m.status]!=null) counts[m.status]++; });
+  var filters=[["vse","Vše ("+all.length+")"],["chci","🔖 Chci vidět ("+counts.chci+")"],
+    ["koukam","🍿 Koukám ("+counts.koukam+")"],["videla","✅ Viděla ("+counts.videla+")"]]
+    .map(function(x){return '<button class="chip'+(f===x[0]?" on":"")+'" data-action="movie-filter" data-f="'+x[0]+'">'+x[1]+'</button>';}).join("");
+  var cards=list.length?'<div class="movie-grid">'+list.map(function(m,i){
+    var col=BOOK_COLORS[(m.title.length+i)%BOOK_COLORS.length];
+    var stars=[1,2,3,4,5].map(function(n){
+      return '<button class="'+(m.rating>=n?"on":"")+'" data-action="rate-movie" data-id="'+esc(m.id)+'" data-n="'+n+'" aria-label="Hodnotit '+n+' hvězdičkami">★</button>';
+    }).join("");
+    return '<div class="movie-card"><div class="movie-poster" style="background:linear-gradient(160deg,color-mix(in srgb,'+col+' 62%,#fff),'+col+' 45%,color-mix(in srgb,'+col+' 62%,#000))">'
+      +'<button class="mp-del" data-action="del-movie" data-id="'+esc(m.id)+'" aria-label="Smazat '+esc(m.title)+'">🗑️</button>'
+      +'<span class="mp-icon" aria-hidden="true">'+(m.kind==="serial"?"📺":"🎬")+'</span>'
+      +'<span class="mp-title">'+esc(m.title)+'</span>'
+      +(m.where?'<span class="mp-where">📍 '+esc(m.where)+'</span>':"")
+      +'</div>'
+      +'<div class="movie-stars" aria-label="Hodnocení">'+stars+'</div>'
+      +'<button class="status-btn'+(m.status==="videla"?" done":"")+'" data-action="movie-status" data-id="'+esc(m.id)+'" aria-label="Změnit stav: '+esc(m.title)+' — teď '+MOVIE_STATUS[m.status]+'">'+MOVIE_STATUS[m.status]+'</button>'
+      +(m.note?'<p class="small dim" style="margin:0;font-weight:700">'+esc(m.note)+'</p>':"")
+      +'</div>';
+  }).join("")+'</div>'
+    :'<div class="empty"><span class="big">🎬</span>'+(all.length?"V téhle přihrádce zatím nic není.":"Zatím žádný film. Co si chceš pustit, až bude klidný večer?")+'</div>';
+  return '<div class="card" id="sec-filmy" data-collapse="policka-filmy"><h3>🎬 Filmy a seriály ('+all.length+')</h3>'
+    +'<p class="small dim" style="margin:0 0 10px">Na co se chceš kouknout, na co právě koukáš a co už máš za sebou. Ťuknutím na stav ho posuneš dál, hvězdičky jsou tvoje hodnocení.</p>'
+    +'<div class="chips" style="margin-bottom:13px">'+filters+'</div>'+cards
+    +'<label class="lbl">Název filmu / seriálu</label><input type="text" id="movieTitle" placeholder="Třeba: Pelíšky, Wednesday…">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">Druh</label>'
+    +'<select id="movieKind"><option value="film">🎬 Film</option><option value="serial">📺 Seriál</option></select></div>'
+    +'<div><label class="lbl">Stav</label><select id="movieStatus"><option value="chci">🔖 Chci vidět</option>'
+    +'<option value="koukam">🍿 Koukám</option><option value="videla">✅ Viděla jsem</option></select></div></div>'
+    +'<label class="lbl">Kde kouknout (volitelné)</label><input type="text" id="movieWhere" placeholder="Třeba Netflix, kino, u mámy…">'
+    +'<label class="lbl">Poznámka (volitelná)</label><input type="text" id="movieNote" placeholder="Třeba: doporučila ségra, kouknout s manželem…">'
+    +'<button class="btn btn-main" data-action="add-movie" style="width:100%;margin-top:14px">Přidat na plakátovou zeď 🎬</button></div>';
+}
+function giftsCardHTML(){
+  var all=(S.gifts||[]).slice();
+  var spent=all.filter(function(g){return g.status!=="napad"&&g.price;})
+    .reduce(function(a,g){return a+g.price;},0);
+  var rows=all.length?all.map(function(g){
+    return '<div class="list-row"><span class="list-ic" aria-hidden="true">'+(g.status==="darovano"?"🎁":g.status==="koupeno"?"🛍️":"💡")+'</span>'
+      +'<div style="flex:1;min-width:0"><b>'+esc(g.who)+'</b> — '+esc(g.what)
+      +'<div class="small dim" style="font-weight:700">'
+      +[g.occasion,g.price?moneyFmt(g.price):"",g.note].filter(Boolean).map(esc).join(" · ")
+      +'</div></div>'
+      +'<button class="status-btn'+(g.status==="darovano"?" done":"")+'" data-action="gift-status" data-id="'+esc(g.id)+'" aria-label="Změnit stav dárku pro '+esc(g.who)+' — teď '+GIFT_STATUS[g.status]+'">'+GIFT_STATUS[g.status]+'</button>'
+      +'<button class="x-btn" data-action="del-gift" data-id="'+esc(g.id)+'" aria-label="Smazat dárek pro '+esc(g.who)+'">🗑️</button></div>';
+  }).join(""):'<div class="empty"><span class="big">🎁</span>Zatím žádný nápad. Až tě něco napadne, zapiš si to sem — v prosinci si poděkuješ.</div>';
+  return '<div class="card" id="sec-darky" data-collapse="penize-darky"><h3>🎁 Nápady na dárky ('+all.length+')</h3>'
+    +'<p class="small dim" style="margin:0 0 8px">Komu, co a za kolik. Ťuknutím na stav posuneš dárek z nápadu přes koupeno až po darováno.'
+    +(spent?' Koupené a darované dárky zatím stály <b>'+moneyFmt(spent)+'</b>.':"")+'</p>'
+    +rows
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">Komu</label>'
+    +'<input type="text" id="giftWho" placeholder="Třeba Babička"></div>'
+    +'<div><label class="lbl">Co</label><input type="text" id="giftWhat" placeholder="Třeba svíčka a knížka"></div></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">Za kolik ('+esc(S.profile.currency)+', volitelné)</label>'
+    +'<input type="number" id="giftPrice" inputmode="decimal" min="0" placeholder="0"></div>'
+    +'<div><label class="lbl">Příležitost</label><input type="text" id="giftOccasion" placeholder="Vánoce, narozeniny…"></div></div>'
+    +'<label class="lbl">Poznámka (volitelná)</label><input type="text" id="giftNote" placeholder="Třeba: objednat do 10. 12., velikost M…">'
+    +'<button class="btn btn-main" data-action="add-gift" style="width:100%;margin-top:14px">Zapsat nápad na dárek 🎁</button></div>';
+}
+function projectsCardHTML(){
+  var all=(S.projects||[]).slice();
+  var rows=all.length?all.map(function(p){
+    var kind=PROJECT_KINDS[p.kind]||PROJECT_KINDS.projekt;
+    return '<div class="list-row"><span class="list-ic" aria-hidden="true">'+kind.icon+'</span>'
+      +'<div style="flex:1;min-width:0"><b>'+esc(p.title)+'</b> <span class="small dim" style="font-weight:800">· '+kind.label+'</span>'
+      +(p.next?'<div class="small next-step">Další krok: '+esc(p.next)+'</div>':"")
+      +(p.note?'<div class="small dim" style="font-weight:700">'+esc(p.note)+'</div>':"")
+      +'</div>'
+      +'<button class="status-btn'+(p.status==="hotovo"?" done":"")+'" data-action="project-status" data-id="'+esc(p.id)+'" aria-label="Změnit stav projektu '+esc(p.title)+' — teď '+PROJECT_STATUS[p.status]+'">'+PROJECT_STATUS[p.status]+'</button>'
+      +'<button class="x-btn" data-action="del-project" data-id="'+esc(p.id)+'" aria-label="Smazat '+esc(p.title)+'">🗑️</button></div>';
+  }).join(""):'<div class="empty"><span class="big">🚀</span>Zatím žádný projekt. Nápad na reel, výrobek nebo příspěvek si zapiš sem i s dalším krokem.</div>';
+  return '<div class="card" id="sec-projekty" data-collapse="policka-projekty"><h3>🚀 Projekty a sociální sítě ('+all.length+')</h3>'
+    +'<p class="small dim" style="margin:0 0 8px">Nápady na projekty i příspěvky na sítě na jednom místě. U každého si nech jeden jasný další krok — ten se pak dělá skoro sám.</p>'
+    +rows
+    +'<label class="lbl">Název projektu / nápadu</label><input type="text" id="projTitle" placeholder="Třeba: Reel o obálkách, Nová kolekce…">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl">Druh</label>'
+    +'<select id="projKind"><option value="projekt">🚀 Projekt</option><option value="instagram">📸 Instagram</option>'
+    +'<option value="tiktok">🎵 TikTok</option><option value="facebook">👍 Facebook</option>'
+    +'<option value="site">🌐 Sociální sítě</option><option value="napad">💡 Nápad</option></select></div>'
+    +'<div><label class="lbl">Další krok</label><input type="text" id="projNext" placeholder="Třeba: natočit 10 s"></div></div>'
+    +'<label class="lbl">Poznámka (volitelná)</label><input type="text" id="projNote" placeholder="Odkaz, hook, co k tomu potřebuješ…">'
+    +'<button class="btn btn-main" data-action="add-project" style="width:100%;margin-top:14px">Zapsat projekt 🚀</button></div>';
+}
+
 function renderDnes(){
   var k=todayKey(), now=new Date();
   var d=ensureDay(k);
@@ -4438,6 +4813,7 @@ function renderDnes(){
   +'<p class="hero-sub">🌱 Den po dni · '+DAYS_CAP[now.getDay()]+" "+now.getDate()+". "+MONTHS_GEN[now.getMonth()]+'</p></div>'
   +'<span class="hero-avatar">'+seminkoSVG(78)+'</span></div>'
   +'<div class="bubble hero-bubble">'+seminkoSays()+'</div>'
+  +celebrateHTML()+quickLinksHTML()
   +praiseHTML()
   +(backupDue()?'<div class="banner"><b>💾 Čas na měsíční zálohu</b><p class="small" style="margin:6px 0 10px;line-height:1.5">Diář žije jen v tomto zařízení. Stáhni si zálohu a ulož ji třeba do e-mailu nebo na disk — kdyby se s telefonem něco stalo, o zápisy nepřijdeš.</p>'
     +'<button class="btn btn-gold btn-sm" data-action="export-backup">Stáhnout zálohu</button> '
@@ -4586,11 +4962,13 @@ function dayInfo(k){
     money:S.money.filter(function(x){return x.date===k;}),
     workouts:(S.fitness&&S.fitness.workouts?S.fitness.workouts:[]).filter(function(w){return w.date===k;}),
     weight:(S.fitness&&S.fitness.weights?S.fitness.weights:[]).filter(function(w){return w.date===k;})[0]||null,
-    bookPages:S.books.reduce(function(a,b){return a+bookPagesOn(b,k);},0)
+    bookPages:S.books.reduce(function(a,b){return a+bookPagesOn(b,k);},0),
+    celebs:celebOn(k), nameday:namedayFor(k)
   };
 }
 function dayDotsHTML(k){
   var inf=dayInfo(k), dots="";
+  if(inf.celebs.length) dots+='<span class="ddot bday" title="narozeniny / výročí"></span>';
   if(inf.events.length) dots+='<span class="ddot" style="background:var(--accent)" title="plán"></span>';
   if(inf.tasks.some(function(t){return !t.done;})) dots+='<span class="ddot" style="background:#e8a13c" title="úkol"></span>';
   else if(inf.tasks.length) dots+='<span class="ddot" style="background:#e8a13c;opacity:.45" title="úkol"></span>';
@@ -4603,6 +4981,8 @@ function dayDotsHTML(k){
 }
 function dayAriaLabel(k){
   var inf=dayInfo(k), bits=[];
+  if(inf.celebs.length) bits.push(inf.celebs.map(function(c){return celebLine(c,celebNext(c,k));}).join(", "));
+  if(inf.nameday.name) bits.push(inf.nameday.holiday?inf.nameday.name:"svátek má "+inf.nameday.name);
   if(inf.events.length) bits.push(inf.events.length+"× plán");
   if(inf.tasks.length) bits.push(inf.tasks.length+"× úkol");
   if(inf.ritualsDone) bits.push(inf.ritualsDone+" splněných rituálů");
@@ -4621,7 +5001,8 @@ function dayLegendHTML(){
     +'<span><i style="background:var(--pink)"></i>zápis</span>'
     +(showCycle()?'<span><i style="background:#d94f70"></i>menstruace</span>'
       +'<span><i class="hollow"></i>očekávaná</span>':"")
-    +'<span><i style="background:#a8c69a"></i>volno</span></p>';
+    +'<span><i style="background:#a8c69a"></i>volno</span>'
+    +'<span><i style="background:var(--gold-bg);box-shadow:0 0 0 1.5px var(--gold)"></i>🎂 narozeniny / výročí</span></p>';
 }
 function dayDetailHTML(k){
   var inf=dayInfo(k), d=inf.day, date=parseKey(k);
@@ -4631,10 +5012,20 @@ function dayDetailHTML(k){
   var html='<div class="card day-detail" id="dayDetail" data-collapse="tyden-den">'
     +'<div class="day-detail-head" data-collapse-head><div style="flex:1;min-width:0">'
     +'<h3 style="margin:0;font-size:1.3rem">'+DAYS_CAP[date.getDay()]+rel+'</h3>'
-    +'<p class="small dim" style="margin:2px 0 0;font-weight:800">'+fmtDate(k)+'</p></div>'
+    +'<p class="small dim" style="margin:2px 0 0;font-weight:800">'+fmtDate(k)
+    +(inf.nameday.name?" · "+(inf.nameday.holiday?"🎉 "+esc(inf.nameday.name):"🌸 svátek má "+esc(inf.nameday.name)):"")+'</p></div>'
     +(inf.mood?'<span class="day-mood" title="'+esc(inf.mood.label)+'">'
       +(moodFaceSVG(inf.mood.id)||esc(inf.mood.face))+'</span>':"")
     +'</div>';
+  if(inf.celebs.length){
+    html+='<h4 class="day-sec">🎂 Oslavy tenhle den</h4>'
+      +inf.celebs.map(function(c){
+        var kind=CELEB_KINDS[c.kind]||CELEB_KINDS.narozeniny, nx=celebNext(c,k);
+        return '<p style="margin:6px 0;font-weight:900;font-size:1.05rem">'+kind.icon+" "+esc(c.name)
+          +" — "+kind.label.toLowerCase()+(nx.age&&nx.age>0?" ("+nx.age+" let)":"")+" 🎉"
+          +(c.note?'<span class="small dim" style="font-weight:700"> · '+esc(c.note)+'</span>':"")+'</p>';
+      }).join("");
+  }
   /* plány */
   html+='<h4 class="day-sec">📌 Plány</h4>';
   html+=inf.events.length?inf.events.map(function(e){
@@ -4714,6 +5105,8 @@ function weekAgendaHTML(mon){
   for(var i=0;i<7;i++){
     var d=addDays(mon,i), k=dkey(d), inf=dayInfo(k);
     var bits=[];
+    inf.celebs.forEach(function(c){bits.push(celebLine(c,celebNext(c,k)));});
+    if(inf.nameday.name&&!inf.nameday.holiday) bits.push("🌸 svátek: "+inf.nameday.name);
     inf.events.forEach(function(e){bits.push("📌 "+(e.time?e.time+" ":"")+e.title);});
     inf.tasks.filter(function(t){return !t.done;}).forEach(function(t){bits.push("✓ "+t.text);});
     if(inf.ritualsDone) bits.push("🌸 rituály "+inf.ritualsDone+"/"+S.rituals.length);
@@ -4744,7 +5137,7 @@ function renderTyden(){
     var to=dkey(new Date(y,m+1,0));
     var cal=calMonthHTML(ui.statsMonth,{cell:function(k,d,out){
       var inf=dayInfo(k);
-      return '<button class="cal-day'+(out?" out":"")+(k===todayKey()?" today":"")+(k===ui.selDay?" sel":"")
+      return '<button class="cal-day'+(out?" out":"")+(k===todayKey()?" today":"")+(k===ui.selDay?" sel":"")+(inf.celebs.length?" has-bday":"")
         +(inf.cycle?" period":inf.predicted?" predicted":"")+'" data-action="sel-day" data-date="'+k+'"'
         +' aria-label="'+esc(dayAriaLabel(k))+'" aria-pressed="'+(k===ui.selDay)+'">'+d.getDate()
         +dayDotsHTML(k)+'</button>';
@@ -4756,7 +5149,7 @@ function renderTyden(){
     +'<button class="btn btn-sm" data-action="go-today">Dnes</button>'
     +'<button class="icon-btn" data-action="stats-month" data-dir="1" aria-label="Další měsíc">›</button></div>'
     +cal+dayLegendHTML()+'</div>'
-    +dayDetailHTML(ui.selDay)
+    +dayDetailHTML(ui.selDay)+birthdaysCardHTML()
     +statsHTML(periodStats(from,to),"🌙 Měsíční ohlédnutí — "+MONTHS[m].toLowerCase())
     +chartHTML();
   }
@@ -4779,11 +5172,12 @@ function renderTyden(){
       var k=dkey(d0), dd=S.days[k], cls="";
       var hasPlan=S.events.some(function(e){return e.date===k;})
         ||S.tasks.some(function(t){return t.due===k&&!t.done;});
+      var hasCeleb=celebOn(k).length>0;
       if(showCycle()&&S.cycle[k]&&S.cycle[k].flow) cls="per";
       else if(dd&&dd.pause) cls="pause";
       else if(dd&&dd.ritualsDone&&S.rituals.length&&dd.ritualsDone.length>=S.rituals.length) cls="a2";
       else if(dayActive(k)) cls="a1";
-      yearCells+='<button class="year-cell '+cls+(hasPlan?" plan":"")+(k===todayKey()?" today":"")+'" data-action="year-day" data-date="'+k+'"'
+      yearCells+='<button class="year-cell '+cls+(hasPlan?" plan":"")+(hasCeleb?" bday":"")+(k===todayKey()?" today":"")+'" data-action="year-day" data-date="'+k+'"'
         +' aria-label="'+esc(dayAriaLabel(k))+'" title="'+fmtDate(k)+'"></button>';
       d0=addDays(d0,1);
     }
@@ -4797,20 +5191,21 @@ function renderTyden(){
     +'<div class="card" data-collapse="rok-mesice" data-collapse-default="closed"><h3>📊 Aktivní dny po měsících</h3>'+monthBars+'</div>'
     +'<div class="card" data-collapse="rok-barvy" data-collapse-default="closed"><h3>🎨 Celý rok v barvách</h3><div class="year-grid">'+yearCells+'</div>'
     +'<p class="small dim" style="margin:12px 0 0;line-height:1.7">🟩 všechny rituály splněné · 🟢 aktivní den · 🟨 volno / pauza'+(showCycle()?" · 🟪 menstruace":"")
-    +' · kroužek = plán nebo úkol. Ťukni na den a otevře se v měsíci.</p></div>'
-    +chartHTML();
+    +' · kroužek = plán nebo úkol · zlatý rámeček = narozeniny / výročí. Ťukni na den a otevře se v měsíci.</p></div>'
+    +birthdaysCardHTML()+chartHTML();
   }
   /* týden */
   var mon=addDays(mondayOf(new Date()),ui.weekOffset*7);
   var cells="";
   for(var i=0;i<7;i++){
     var d=addDays(mon,i), k=dkey(d), inf=dayInfo(k);
-    cells+='<button class="wday'+(k===todayKey()?" today":"")+(k===ui.selDay?" sel":"")
+    cells+='<button class="wday'+(k===todayKey()?" today":"")+(k===ui.selDay?" sel":"")+(inf.celebs.length?" has-bday":"")
       +(inf.cycle?" period":inf.predicted?" predicted":"")+'" data-action="sel-day" data-date="'+k+'"'
       +' aria-label="'+esc(dayAriaLabel(k))+'" aria-pressed="'+(k===ui.selDay)+'">'
       +'<span class="dn">'+DOW_SHORT[i]+'</span>'
       +'<span class="dd">'+d.getDate()+'</span>'
       +dayDotsHTML(k)
+      +(inf.celebs.length?'<span class="wday-cake" aria-hidden="true">🎂</span>':"")
       +'<span class="wday-mood">'+(inf.mood?esc(inf.mood.face):"")+'</span>'
       +'</button>';
   }
@@ -4823,7 +5218,7 @@ function renderTyden(){
   +'<button class="icon-btn" data-action="week-nav" data-dir="1" aria-label="Další týden">›</button></div>'
   +'<div class="week-grid">'+cells+'</div>'
   +dayLegendHTML()+'</div>'
-  +dayDetailHTML(ui.selDay)
+  +dayDetailHTML(ui.selDay)+birthdaysCardHTML()
   +weekAgendaHTML(mon)
   +statsHTML(stW,"🌱 Týdenní ohlédnutí")
   +chartHTML();
@@ -4863,13 +5258,16 @@ function renderPenize(){
     var pct=env.limit?Math.max(0,Math.min(100,Math.round(spent/env.limit*100))):0;
     var left=env.limit-spent, over=left<0;
     var leftPct=env.limit?Math.max(0,Math.min(100,Math.round(left/env.limit*100))):0;
-    var billY=Math.round((100-leftPct)*0.34);
+    var billY=Math.round((100-leftPct)*0.42);
     var pal=envPalette[ei%envPalette.length];
+    var denoms=S.profile.currency==="€"?["10 €","20 €","50 €"]:["500","1000","2000"];
     var bills=left>0
       ? '<div class="env-bills" style="--bill-y:'+billY+'px" aria-hidden="true">'
-        +'<span class="env-bill">'+esc(S.profile.currency)+'</span><span class="env-bill">💵</span><span class="env-bill">'+esc(S.profile.currency)+'</span></div>'
+        +'<span class="env-bill b1"><i>'+denoms[0]+'</i></span>'
+        +'<span class="env-bill b2"><i>'+denoms[1]+'</i></span>'
+        +'<span class="env-bill b3"><i>'+denoms[2]+'</i></span></div>'
       : "";
-    return '<div class="envelope" style="--env:'+pal[0]+';--env-dark:'+pal[1]+';--env-text:'+pal[2]+'">'
+    return '<div class="envelope'+(left>0?"":" env-closed")+'" style="--env:'+pal[0]+';--env-dark:'+pal[1]+';--env-text:'+pal[2]+'">'
       +bills+'<div class="env-flap"></div><span class="env-stamp" aria-hidden="true">'+envStamp+'</span>'
       +'<span class="env-seal" aria-hidden="true">'+(over?"⚠️":leftPct<=20?"💌":"✉️")+'</span>'
       +'<button class="env-del" data-action="del-envelope" data-id="'+esc(env.id)+'" aria-label="Smazat obálku '+esc(env.name)+'">🗑️</button>'
@@ -4878,7 +5276,7 @@ function renderPenize(){
       +'<div class="small env-sub" style="font-weight:800">'+(over?"přečerpáno nad limit":"zbývá v obálce")+'</div>'
       +'<div class="env-track"><div class="env-fill'+(over?" over":"")+'" style="width:'+pct+'%"></div></div>'
       +'<p class="small env-sub" style="margin:0;font-weight:700">Utraceno '+moneyFmt(Math.max(0,spent))+' z limitu '+moneyFmt(env.limit)
-      +(over?". Příští měsíc to půjde líp. 💛":leftPct<=20?". Už je skoro prázdná, opatrně. 💌":". Bankovky ještě vykukují. 💵")+'</p>'
+      +(over?". Příští měsíc to půjde líp. 💛":leftPct<=20?". Bankovky už se skoro schovaly, opatrně. 💌":". Bankovky vykukují z obálky. ✉️")+'</p>'
       +'</div>'
       +'<button class="env-spend" data-action="env-spend" data-id="'+esc(env.id)+'">Zapsat výdaj z této obálky</button>'
       +'</div>';
@@ -4935,11 +5333,12 @@ function renderPenize(){
   +'<div class="card" data-collapse="penize-obalky"><h3>✉️ Obálky s limity</h3>'
   +'<p class="small dim" style="margin:0 0 12px">Každá obálka má svůj měsíční limit. Ťukni na tlačítko na obálce, nebo ji vyber nahoře v seznamu kategorií — výdaj se z ní hned odečte.</p>'
   +(envelopes?'<div class="env-grid">'+envelopes+'</div>'
-    :'<div class="env-empty">✉️ Zatím žádná obálka.<br>Založ si první — třeba na jídlo venku nebo dárky — a bankovky v ní budou hlídat limit za tebe.</div>')
+    :'<div class="env-empty">✉️ Zatím žádná obálka.<br>Založ si první — třeba na jídlo venku nebo dárky — a bankovky z ní budou vykukovat podle toho, kolik v ní zbývá.</div>')
   +'<div style="display:grid;grid-template-columns:1fr 120px;gap:10px;margin-top:8px">'
   +'<input type="text" id="envName" placeholder="Název, třeba Jídlo venku">'
   +'<input type="number" id="envLimit" inputmode="decimal" placeholder="Limit"></div>'
   +'<button class="btn btn-green" data-action="add-envelope" style="width:100%;margin-top:12px">Přidat obálku</button></div>'
+  +giftsCardHTML()
   +'<div class="card" data-collapse="penize-mesice" data-collapse-default="closed"><h3>📊 Výdaje po měsících</h3>'+monthBars+'</div>'
   +'<div class="card" data-collapse="penize-zaznamy"><h3>📄 Záznamy — '+MONTHS[m].toLowerCase()+'</h3>'+rows+'</div>';
 }
@@ -4967,8 +5366,9 @@ function renderDenik(){
       +(S.events.some(function(e){return e.date===k;})?'<span class="dot" style="background:#e8a13c"></span>':"")
       +(S.tasks.some(function(t){return t.due===k&&!t.done;})?'<span class="dot" style="background:var(--pink)"></span>':"")
       +(dd&&dd.gratitudes&&dd.gratitudes.some(function(g){return g.trim();})?'<span class="dot" style="background:var(--gold-bg)"></span>':"")
-      +(dd&&dd.quick&&dd.quick.trim()?'<span class="dot" style="background:var(--accent2)"></span>':"");
-    return '<button class="cal-day'+(out?" out":"")+(k===todayKey()?" today":"")+'" data-action="journal-day" data-date="'+k+'">'+d.getDate()
+      +(dd&&dd.quick&&dd.quick.trim()?'<span class="dot" style="background:var(--accent2)"></span>':"")
+      +(celebOn(k).length?'<span class="dot" style="background:var(--gold-bg);box-shadow:0 0 0 1.5px var(--gold)"></span>':"");
+    return '<button class="cal-day'+(out?" out":"")+(k===todayKey()?" today":"")+(celebOn(k).length?" has-bday":"")+'" data-action="journal-day" data-date="'+k+'">'+d.getDate()
       +'<span class="dots-row">'+dots+'</span></button>';
   }});
   var entries=sorted.length?sorted.map(function(j){
@@ -5491,7 +5891,7 @@ function renderPolicka(){
       +'<p class="small dim" style="margin:10px 0 0">Rychlé ťuknutí přičte strany k dnešku. Podrobnosti, graf za 7 dní a odhad dočtení najdeš po otevření knihy.</p></div>'
     : "";
   return topbarHTML()+'<h1 class="page-title" style="margin-bottom:16px">Polička</h1>'
-  +'<p class="dim" style="font-weight:700;margin:-6px 0 16px">Knihy s hodnocením, recenzemi a postupem čtení, tvoje sny a cíle.</p>'
+  +'<p class="dim" style="font-weight:700;margin:-6px 0 16px">Knihy, filmy a seriály, projekty a nápady na sítě, tvoje sny a cíle.</p>'
   +readingCard
   +'<div class="card" data-collapse="policka-knihy"><h3>📚 Knihy na poličce ('+books.length+')</h3>'
   +'<div class="bookcase">'+shelves+'</div>'
@@ -5507,6 +5907,7 @@ function renderPolicka(){
   +'<label class="lbl">Barva hřbetu</label><div class="chips">'
   +BOOK_COLORS.map(function(c,i){return '<button class="chip book-color'+(i===0?" on":"")+'" data-action="book-color" data-color="'+c+'" style="background:'+c+';color:#fff;border-color:rgba(0,0,0,.25);width:46px;padding:8px 0" aria-label="Barva '+(i+1)+'">●</button>';}).join("")
   +'</div><button class="btn btn-main" data-action="add-book" style="width:100%;margin-top:14px">Postavit na poličku</button></div>'
+  +moviesCardHTML()+projectsCardHTML()
   +'<h2 style="margin:22px 0 12px">🌠 Sny a cíle</h2>'
   +(dreams||'<div class="card"><div class="empty"><span class="big">🌠</span>Zatím žádný sen. Co by sis přála za rok?</div></div>')
   +'<div class="card" data-collapse="policka-novy-sen" data-collapse-default="closed"><h3>➕ Nový sen</h3>'
@@ -5616,11 +6017,33 @@ function searchAll(q){
     if((dr.title+" "+(dr.note||"")).toLowerCase().indexOf(q)>=0)
       res.push({type:"knihy",icon:"🌠",title:dr.title,sub:"sen / cíl",text:(dr.note||"").slice(0,140),id:dr.id});
   });
+  celebList().forEach(function(c){
+    if((c.name+" "+(c.note||"")).toLowerCase().indexOf(q)>=0)
+      res.push({type:"narozeniny",icon:(CELEB_KINDS[c.kind]||{}).icon||"🎂",title:c.name,
+        sub:(CELEB_KINDS[c.kind]||{}).label+" · "+c.day+". "+(c.month)+". · "+celebWhen(celebNext(c).diff),
+        text:(c.note||"").slice(0,140),id:c.id});
+  });
+  (S.movies||[]).forEach(function(m){
+    if((m.title+" "+(m.where||"")+" "+(m.note||"")).toLowerCase().indexOf(q)>=0)
+      res.push({type:"filmy",icon:m.kind==="serial"?"📺":"🎬",title:m.title,
+        sub:MOVIE_STATUS[m.status]+(m.where?" · "+m.where:""),text:(m.note||"").slice(0,140),id:m.id});
+  });
+  (S.gifts||[]).forEach(function(g){
+    if((g.who+" "+g.what+" "+(g.occasion||"")+" "+(g.note||"")).toLowerCase().indexOf(q)>=0)
+      res.push({type:"darky",icon:"🎁",title:g.who+" — "+g.what,
+        sub:GIFT_STATUS[g.status]+(g.price?" · "+moneyFmt(g.price):""),text:(g.note||"").slice(0,140),id:g.id});
+  });
+  (S.projects||[]).forEach(function(p){
+    if((p.title+" "+(p.next||"")+" "+(p.note||"")).toLowerCase().indexOf(q)>=0)
+      res.push({type:"projekty",icon:(PROJECT_KINDS[p.kind]||{}).icon||"🚀",title:p.title,
+        sub:(PROJECT_KINDS[p.kind]||{}).label+" · "+PROJECT_STATUS[p.status],
+        text:((p.next?"Další krok: "+p.next+" ":"")+(p.note||"")).slice(0,140),id:p.id});
+  });
   return res;
 }
 function renderSearch(q){
   q=q||"";
-  var filters=[["vse","Vše"],["denik","📔 Zápisy"],["ukoly","✓ Úkoly"],["knihy","📚 Knihy a sny"],["penize","👛 Peníze"]]
+  var filters=[["vse","Vše"],["denik","📔 Zápisy"],["ukoly","✓ Úkoly"],["knihy","📚 Polička"],["penize","👛 Peníze"]]
     .concat(showCycle()?[["cyklus","🌸 Cyklus"]]:[]);
   if(!showCycle()&&ui.searchFilter==="cyklus") ui.searchFilter="vse";
   var results=searchAll(q).filter(function(r){return ui.searchFilter==="vse"||r.type===ui.searchFilter;});
@@ -5899,6 +6322,33 @@ function sanitizeState(raw){
     return {id:id(e&&e.id),title:str(e&&e.title,200),date:date(e&&e.date),
       time:(e&&typeof e.time==="string"&&/^\d{2}:\d{2}$/.test(e.time))?e.time:""};
   }).filter(function(e){return e.title;});
+  out.birthdays=arr(raw.birthdays).slice(0,1000).map(function(c){
+    var month=Math.round(num(c&&c.month,1,12,1));
+    var maxDay=[31,29,31,30,31,30,31,31,30,31,30,31][month-1];
+    var year=(c&&c.year!=null&&isFinite(parseFloat(c.year)))?Math.round(num(c.year,1900,2100,0)):null;
+    return {id:id(c&&c.id),name:str(c&&c.name,120),month:month,
+      day:Math.round(num(c&&c.day,1,maxDay,1)),year:year||null,
+      kind:CELEB_KINDS[c&&c.kind]?c.kind:"narozeniny",note:str(c&&c.note,300)};
+  }).filter(function(c){return c.name;});
+  out.movies=arr(raw.movies).slice(0,2000).map(function(m){
+    return {id:id(m&&m.id),title:str(m&&m.title,200),
+      kind:(m&&m.kind==="serial")?"serial":"film",
+      status:MOVIE_STATUS[m&&m.status]?m.status:"chci",
+      rating:Math.round(num(m&&m.rating,0,5,0)),
+      where:str(m&&m.where,120),note:str(m&&m.note,500)};
+  }).filter(function(m){return m.title;});
+  out.gifts=arr(raw.gifts).slice(0,2000).map(function(g){
+    return {id:id(g&&g.id),who:str(g&&g.who,120),what:str(g&&g.what,300),
+      price:(g&&g.price!=null&&isFinite(parseFloat(g.price))&&parseFloat(g.price)>0)?num(g.price,0,100000000,0):null,
+      occasion:str(g&&g.occasion,120),note:str(g&&g.note,500),
+      status:GIFT_STATUS[g&&g.status]?g.status:"napad"};
+  }).filter(function(g){return g.who&&g.what;});
+  out.projects=arr(raw.projects).slice(0,2000).map(function(p){
+    return {id:id(p&&p.id),title:str(p&&p.title,200),
+      kind:PROJECT_KINDS[p&&p.kind]?p.kind:"projekt",
+      status:PROJECT_STATUS[p&&p.status]?p.status:"napad",
+      next:str(p&&p.next,300),note:str(p&&p.note,1000)};
+  }).filter(function(p){return p.title;});
   return out;
 }
 function importBackupFile(file){
@@ -6996,6 +7446,98 @@ document.addEventListener("click",function(ev){
       if(dr){ dr.done=!dr.done; if(dr.done){dr.progress=100; celebrate(); toast("Sen splněný! Oslav to. 🏆");} save(); render(); }
       break; }
 
+
+    /* narozeniny, filmy, dárky, projekty (2.7) */
+    case "goto-section": {
+      ui.tab=el.dataset.tab;
+      if(el.dataset.collapseKey) setSectionOpen(el.dataset.collapseKey,true);
+      render();
+      setTimeout(function(){
+        var node=document.getElementById(el.dataset.section);
+        if(node){ node.scrollIntoView({behavior:"smooth",block:"start"}); node.classList.add("pop"); }
+      },90);
+      break; }
+    case "add-celeb": {
+      var cn=(($("#celebName")||{}).value||"").trim();
+      if(!cn){ toast("Napiš jméno nebo název. 🎂"); break; }
+      var cd=(($("#celebDate")||{}).value||"");
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(cd)){ toast("Vyber datum. 🗓️"); break; }
+      var cp=cd.split("-");
+      if(!S.birthdays) S.birthdays=[];
+      S.birthdays.push({id:uid(),name:cn,month:+cp[1],day:+cp[2],
+        year:(($("#celebNoYear")||{}).checked)?null:+cp[0],
+        kind:($("#celebKind")||{}).value||"narozeniny",
+        note:(($("#celebNote")||{}).value||"").trim()});
+      ensureSectionOpen("tyden-narozeniny");
+      save(); render();
+      toast("Zapsáno. Ten den ti diář zasvítí. 🎂✨"); break; }
+    case "del-celeb":
+      S.birthdays=celebList().filter(function(c){return c.id!==el.dataset.id;});
+      save(); render(); toast("Smazáno z kalendáře."); break;
+    case "movie-filter": ui.movieFilter=el.dataset.f; render(); break;
+    case "add-movie": {
+      var mt=(($("#movieTitle")||{}).value||"").trim();
+      if(!mt){ toast("Napiš název filmu nebo seriálu. 🎬"); break; }
+      if(!S.movies) S.movies=[];
+      S.movies.push({id:uid(),title:mt,kind:($("#movieKind")||{}).value||"film",
+        status:($("#movieStatus")||{}).value||"chci",rating:0,
+        where:(($("#movieWhere")||{}).value||"").trim(),
+        note:(($("#movieNote")||{}).value||"").trim()});
+      ui.movieFilter="vse"; ensureSectionOpen("policka-filmy");
+      save(); render(); toast("Plakát visí na zdi. 🎬🍿"); break; }
+    case "del-movie":
+      S.movies=(S.movies||[]).filter(function(m){return m.id!==el.dataset.id;});
+      save(); render(); toast("Film smazaný."); break;
+    case "movie-status": {
+      var mv=(S.movies||[]).filter(function(m){return m.id===el.dataset.id;})[0];
+      if(mv){ mv.status=cycleStatus(mv.status,["chci","koukam","videla"]);
+        save(); render();
+        if(mv.status==="videla") toast("Viděno! Ohodnoť hvězdičkami. ⭐"); }
+      break; }
+    case "rate-movie": {
+      var mr=(S.movies||[]).filter(function(m){return m.id===el.dataset.id;})[0];
+      if(mr){ mr.rating=(mr.rating===+el.dataset.n)?0:+el.dataset.n; save(); render(); }
+      break; }
+    case "add-gift": {
+      var gw=(($("#giftWho")||{}).value||"").trim();
+      var gwhat=(($("#giftWhat")||{}).value||"").trim();
+      if(!gw||!gwhat){ toast("Napiš komu a co. 🎁"); break; }
+      var gp=parseFloat((($("#giftPrice")||{}).value||"").replace(",","."));
+      if(!S.gifts) S.gifts=[];
+      S.gifts.push({id:uid(),who:gw,what:gwhat,
+        price:(isFinite(gp)&&gp>0)?gp:null,
+        occasion:(($("#giftOccasion")||{}).value||"").trim(),
+        note:(($("#giftNote")||{}).value||"").trim(),status:"napad"});
+      ensureSectionOpen("penize-darky");
+      save(); render(); toast("Nápad na dárek zapsaný. 🎁"); break; }
+    case "del-gift":
+      S.gifts=(S.gifts||[]).filter(function(g){return g.id!==el.dataset.id;});
+      save(); render(); toast("Dárek smazaný."); break;
+    case "gift-status": {
+      var gf=(S.gifts||[]).filter(function(g){return g.id===el.dataset.id;})[0];
+      if(gf){ gf.status=cycleStatus(gf.status,["napad","koupeno","darovano"]);
+        save(); render();
+        if(gf.status==="darovano") toast("Darováno. 🎁💛"); }
+      break; }
+    case "add-project": {
+      var pt=(($("#projTitle")||{}).value||"").trim();
+      if(!pt){ toast("Napiš název projektu nebo nápadu. 🚀"); break; }
+      if(!S.projects) S.projects=[];
+      S.projects.push({id:uid(),title:pt,kind:($("#projKind")||{}).value||"projekt",
+        status:"napad",next:(($("#projNext")||{}).value||"").trim(),
+        note:(($("#projNote")||{}).value||"").trim()});
+      ensureSectionOpen("policka-projekty");
+      save(); render(); toast("Projekt zapsaný. Teď ten další krok. 🚀"); break; }
+    case "del-project":
+      S.projects=(S.projects||[]).filter(function(p){return p.id!==el.dataset.id;});
+      save(); render(); toast("Projekt smazaný."); break;
+    case "project-status": {
+      var pj=(S.projects||[]).filter(function(p){return p.id===el.dataset.id;})[0];
+      if(pj){ pj.status=cycleStatus(pj.status,["napad","rozpracovano","hotovo"]);
+        save(); render();
+        if(pj.status==="hotovo"){ celebrate(); toast("Hotovo! 🎉"); } }
+      break; }
+
     /* to-do */
     case "close-drawer": closeDrawer(); break;
     case "task-due":
@@ -7021,6 +7563,15 @@ document.addEventListener("click",function(ev){
       $("#searchOverlay").classList.remove("show");
       var type=el.dataset.type, gid=el.dataset.id;
       if(type==="ukoly"){ openDrawer(); break; }
+      if(type==="narozeniny"||type==="filmy"||type==="darky"||type==="projekty"){
+        var dest={narozeniny:["tyden","sec-narozeniny","tyden-narozeniny"],
+          filmy:["policka","sec-filmy","policka-filmy"],
+          darky:["penize","sec-darky","penize-darky"],
+          projekty:["policka","sec-projekty","policka-projekty"]}[type];
+        ui.tab=dest[0]; setSectionOpen(dest[2],true); render();
+        setTimeout(function(){ var node=document.getElementById(dest[1]);
+          if(node){ node.scrollIntoView({behavior:"smooth",block:"start"}); node.classList.add("pop"); } },90);
+        break; }
       if(type==="pohyb"){ S.profile.showFitness=true; save(); ui.tab="pohyb"; render(); window.scrollTo({top:0,behavior:"instant"}); break; }
       if(type==="knihy"){ ui.tab="policka"; if(gid) ui.selBook=gid;
         ensureSectionOpen("policka-knihy"); render(); window.scrollTo({top:0,behavior:"instant"});
