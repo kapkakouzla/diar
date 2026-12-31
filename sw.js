@@ -10,7 +10,7 @@
    ani instalace by nefungovaly. */
 "use strict";
 
-var CACHE = "den-po-dni-v2.6-pwa";
+var CACHE = "den-po-dni-v2.7-pwa";
 /* Kořen diáře: složka, ve které leží sw.js i index.html
    (na GitHub Pages třeba https://kapkakouzla.github.io/diar/). */
 var ROOT = self.registration.scope;
