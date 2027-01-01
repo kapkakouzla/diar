@@ -2481,17 +2481,23 @@ var IMG = {
 /* ============================================================
    Den po dni — digitální diář.
    Data se ukládají do tohoto zařízení a prohlížeče
-   (localStorage). Přihlášení e-mailem je dobrovolné: bez něj
-   nic neodchází na server a na stejném odkazu má každá
-   kupující svůj vlastní diář. Po přihlášení se diář zálohuje
-   a synchronizuje přes server (Cloudflare) jen pro její účet,
-   takže se záznamy mezi lidmi nikdy nepromíchají.
+   (localStorage). Od verze 3.2 je přihlášení e-mailem
+   povinné: bez zaplaceného e-mailu a kódu z e-mailu se diář
+   neotevře, takže přeposlaný odkaz sám o sobě nestačí.
+   Přihlašovací obrazovka zápisy v zařízení nemaže — po
+   přihlášení se diář zálohuje a synchronizuje přes server
+   (Cloudflare) jen pro účet kupující, takže se záznamy mezi
+   lidmi nikdy nepromíchají. Přihlášené zařízení (platný
+   token) projde rovnou a funguje i bez internetu.
    ============================================================ */
 var LS_KEY = "den-po-dni-v1";
-var APP_VERSION = "3.1";
+var APP_VERSION = "3.2";
 /* E-mail, na který chodí hodnocení od kupujících. */
 var REVIEW_EMAIL = "Anna.simonova941@gmail.com";
 var CHANGELOG = [
+  {version:"3.2", items:[
+    {icon:"🔐", text:"<b>Přihlášení je teď povinné</b> — diář se otevře až po přihlášení e-mailem, kterým jsi ho zaplatila, a kódem z e-mailu (žádné heslo). Přeposlaný odkaz bez zaplaceného e-mailu už nestačí, takže tvůj diář zůstává jen tvůj. Zápisy v tomto zařízení se při přihlášení nemaží — po přihlášení se bezpečně zálohují a synchronizují jako dosud. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu."}
+  ]},
   {version:"3.1", items:[
     {icon:"☁️", text:"<b>Aktualizace diáře zdarma, vysvětlená polopatě</b> — u přihlášení teď jasně píšeme, co ti přinese. Po přihlášení e-mailem, kterým jsi diář zaplatila, a kódem z e-mailu budeš moct diář používat na telefonu i počítači, zápisy se budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Bez přihlášení diář funguje dál jako dosud, jen v tomto zařízení."}
   ]},
@@ -4473,7 +4479,7 @@ function renderOnboarding(){
     +'<div class="chips"><button class="chip'+(ui.ob.showCycle?" on-green":"")+'" data-action="ob-cycle" data-v="1">Ano, chci záložku Cyklus 🌸</button>'
     +'<button class="chip'+(!ui.ob.showCycle?" on":"")+'" data-action="ob-cycle" data-v="0">Ne, bez ní</button></div></div>'
     +'<div class="banner"><b>🔒 Tvůj diář patří jen tobě.</b>'
-    +'<p class="small" style="margin:6px 0 0;line-height:1.55">Zápisy se ukládají do tohoto zařízení a prohlížeče. Bez přihlášení nikam neodcházejí a na stejném odkazu má každá svůj vlastní diář. Když se později v nastavení přihlásíš e-mailem, kterým jsi diář koupila, budou se zálohovat i na server (Cloudflare) a synchronizovat mezi tvými zařízeními — přihlášení je dobrovolné. Jen pozor: bez přihlášení a bez zálohy diář při smazání dat prohlížeče nebo změně telefonu zmizí, proto ti jednou za měsíc připomenu stažení zálohy.</p></div>'
+    +'<p class="small" style="margin:6px 0 0;line-height:1.55">Jsi přihlášená e-mailem, kterým jsi diář zaplatila, takže je jen tvůj. Zápisy se ukládají do tohoto zařízení a zálohují i na server (Cloudflare), aby se synchronizovaly mezi tvými zařízeními a nepřišla jsi o ně ani při změně telefonu. Soubor zálohy je jistota navíc, proto ti jednou za měsíc připomenu jeho stažení.</p></div>'
     +'<button class="btn btn-main" data-action="ob-finish" style="width:100%;font-size:1.1rem;padding:15px">Otevřít diář 🌱</button>'
     +'<p class="small dim" style="text-align:center;margin-top:14px">Už máš zálohu z jiného zařízení? <button class="btn btn-sm" data-action="import-backup" style="margin-left:6px">Nahrát zálohu</button></p>');
   $("#bottomNav").innerHTML=""; $("#todoTab").style.display="none";
@@ -7538,6 +7544,7 @@ function seminkoFabSync(){
   var fab=$("#seminkoFab"), panel=$("#seminkoPanel");
   if(!fab||!panel) return;
   fab.addEventListener("click",function(){
+    if(typeof syncLoggedIn==="function"&&!syncLoggedIn()) return;
     if(seminkoState.open) closeSeminkoPanel();
     else openSeminkoPanel();
   });
@@ -7643,7 +7650,7 @@ function renderSettings(){
   +'<p style="line-height:1.6;margin:0 0 10px">'
   +(syncLoggedIn()
     ?"Diář se ukládá do tohoto zařízení a po přihlášení se zálohuje i na server. Soubor zálohy je jistota navíc: jeden soubor se všemi tvými zápisy, který si můžeš uložit třeba do e-mailu a kdykoli ho tady zase nahrát."
-    :"Diář se ukládá <b>jen do tohoto zařízení a prohlížeče</b> — proto má na stejném odkazu každá svůj vlastní a záznamy se nikdy nepromíchají. Po přihlášení v sekci Účet a synchronizace se bude zálohovat i na server. Záloha je jeden soubor se všemi tvými zápisy. Stáhni si ji jednou za měsíc a ulož třeba do e-mailu. Při změně telefonu ji tady zase nahraješ a diář pokračuje, kde skončil.")
+    :"Diář se otevírá jen po přihlášení zaplaceným e-mailem a zápisy se ukládají do tohoto zařízení a zálohují i na server. Záloha je jeden soubor se všemi tvými zápisy. Stáhni si ji jednou za měsíc a ulož třeba do e-mailu. Při změně telefonu ji tady zase nahraješ a diář pokračuje, kde skončil.")
   +'</p>'
   +'<p class="small dim" style="font-weight:800;margin:0 0 12px">Poslední záloha: '+lastBackup+'</p>'
   +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
@@ -7656,7 +7663,7 @@ function renderSettings(){
   +'<p style="line-height:1.6;margin:0">'
   +(syncLoggedIn()
     ?"Jsi přihlášená, takže se tvůj diář zálohuje i na serveru (Cloudflare) a synchronizuje mezi tvými zařízeními. Přihlašovací kódy posílá služba Resend. Na serveru je uložený tvůj e-mail, data diáře, připomínky a odběr notifikací — jen proto, aby přihlášení, synchronizace a připomínky fungovaly. Odhlášením v sekci Účet a synchronizace se zálohování na tomto zařízení zastaví, zápisy v zařízení zůstanou. Když smažeš data prohlížeče, diář si po novém přihlášení stáhneš ze serveru; soubor zálohy je jistota navíc."
-    :"Bez přihlášení žádný účet, žádné heslo, žádný server: zápisy nikdy neopustí toto zařízení — dokud si sama nestáhneš zálohu. Když smažeš data prohlížeče, diář se smaže s nimi, proto ta měsíční záloha. Na jiném zařízení (třeba v počítači) bude diář prázdný — přeneseš ho souborem zálohy, nebo se na obou zařízeních přihlásíš v sekci Účet a synchronizace a diář se bude zálohovat i na serveru (Cloudflare) a synchronizovat mezi nimi. Přihlašovací kódy pak posílá služba Resend.")
+    :"Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila — bez hesla, kódem z e-mailu, který posílá služba Resend. Po přihlášení se zápisy zálohují i na server (Cloudflare) a synchronizují mezi tvými zařízeními. Na serveru je uložený tvůj e-mail, data diáře, připomínky a odběr notifikací — jen proto, aby přihlášení, synchronizace a připomínky fungovaly.")
   +'</p></div>'
   +'<div class="card" data-collapse="nast-nebezpeci" data-collapse-default="closed"><h3>⚠️ Nebezpečná zóna</h3>'
   +'<p class="small dim" style="margin:0 0 12px;line-height:1.55">Smazání odstraní všechny zápisy z tohoto zařízení. Nejdřív si stáhni zálohu, ať o nic nepřijdeš.</p>'
@@ -7873,9 +7880,10 @@ function importBackupFile(file){
 
 
 /* ============================================================
-   ÚČET, SYNCHRONIZACE, PŘIPOMÍNKY A NOTIFIKACE (2.9)
-   Přihlášení je dobrovolné (přechodné období): bez něj diář
-   funguje dál jen v tomto zařízení jako dosud. Po přihlášení
+   ÚČET, SYNCHRONIZACE, PŘIPOMÍNKY A NOTIFIKACE (2.9, zámek 3.2)
+   Přihlášení je od 3.2 povinné: bez platného tokenu render()
+   ukáže jen přihlašovací obrazovku (renderLock) a diář se
+   neotevře. Zámek data v zařízení nemaže. Po přihlášení
    e-mailem (kód z e-mailu, žádné heslo) se celý diář zálohuje
    na server a synchronizuje mezi zařízeními; server běží na
    Cloudflare, přihlašovací kódy posílá Resend. Token i stav
@@ -7971,6 +7979,7 @@ function syncDeviceLabel(){
   return label;
 }
 function syncRefreshUI(){
+  if(!syncLoggedIn()){ render(); return; }
   if($("#settingsOverlay")&&$("#settingsOverlay").classList.contains("show"))
     renderSettingsKeepScroll();
 }
@@ -7993,7 +8002,7 @@ function syncApi(path,opts){
         syncSetToken(""); syncMeta.serverVersion=0; syncMeta.lastSyncedHash=null;
         syncMeta.pushOn=false; syncSaveMeta();
         syncUi.step="email"; syncUi.code="";
-        syncUi.error="Přihlášení na tomto zařízení vypršelo. Přihlas se prosím znovu — zápisy v zařízení zůstávají.";
+        syncUi.error="Přihlášení na tomto zařízení vypršelo, diář se proto zamkl. Přihlas se prosím znovu — zápisy v zařízení zůstávají uložené a po přihlášení je zase uvidíš.";
         syncUi.status="";
         toast("Přihlášení vypršelo, přihlas se prosím znovu. 🌱");
         render(); syncRefreshUI();
@@ -8007,13 +8016,182 @@ function syncOfflineStatus(){
   syncRefreshUI();
 }
 
-/* ---------- karta na hlavní stránce (jen jednou) ---------- */
-function accountInviteHTML(){
-  if(syncLoggedIn()||syncMeta.inviteDismissed||!S.profile.onboarded) return "";
-  return '<div class="banner"><b>☁️ Aktualizace diáře zdarma: telefon i počítač</b>'
-    +'<p class="small" style="margin:6px 0 10px;line-height:1.55">Přihlas se e-mailem, kterým jsi diář zaplatila — přijde ti na něj kód, žádné heslo. Pak budeš moct diář používat na telefonu i počítači, zápisy se budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Bez přihlášení diář funguje dál jako dosud, jen v tomto zařízení.</p>'
-    +'<button class="btn btn-gold btn-sm" data-action="acct-invite-open">Přihlásit se</button> '
-    +'<button class="btn btn-sm" data-action="acct-invite-dismiss">Teď ne, děkuji</button></div>';
+/* ---------- karta na hlavní stránce ---------- */
+/* Od 3.2 je přihlášení povinné, takže se na hlavní stranu
+   bez přihlášení nikdo nedostane a pozvánka už není potřeba. */
+function accountInviteHTML(){ return ""; }
+
+/* ============================================================
+   ZÁMEK DIÁŘE (3.2) — povinné přihlášení před použitím.
+   Bez platného tokenu v tomto zařízení se diář neotevře:
+   přeposlaný odkaz bez zaplaceného e-mailu nestačí, protože
+   kód server pošle jen na e-mail, který diář zaplatil.
+   Zámek nic nemaže — zápisy v zařízení (localStorage) i
+   rozepsaný e-mail/kód zůstávají; po přihlášení proběhne
+   bezpečná synchronizace jako dosud, včetně dialogu při
+   konfliktu verzí. Přihlášené zařízení projde rovnou
+   (render bránu přeskočí) a funguje i offline, dokud token
+   platí; vypršení se pozná až online (401) a diář se pak
+   zamkne s vysvětlením, data dál zůstávají v zařízení.
+   Texty zámku mají vlastní překlady CZ/SK/EN a jazyk zámku
+   se ukládá zvlášť, aby se kvůli němu nesahalo do dat diáře.
+   ============================================================ */
+var LOCK_BUY_URL="https://diar-den-po-dni.netlify.app/";
+var LOCK_LANG_KEY="den-po-dni-lock-lang";
+var LOCK_T={
+cs:{title:"Diář je zamčený 🔐",
+  intro:"„Den po dni“ je placený diář za 199 Kč a od teď se otevírá jen po přihlášení. Přihlas se prosím e-mailem, kterým jsi diář zaplatila — pošleme ti na něj 6místný kód, žádné heslo. Kód sem opíšeš a diář se ti otevře.",
+  kept:"Tvoje zápisy v tomto zařízení zůstávají uložené — zámek je nemaže. Po přihlášení je zase uvidíš a bezpečně se zálohují a synchronizují jako dosud.",
+  stay:"Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.",
+  emailLbl:"E-mail, kterým jsi diář zaplatila",
+  send:"Poslat přihlašovací kód", sending:"Posílám kód…",
+  codeSent:"Pokud má e-mail {email} k diáři přístup, poslali jsme na něj 6místný kód. Platí 10 minut — mrkni i do spamu.",
+  codeLbl:"Kód z e-mailu", codePh:"6místný kód z e-mailu",
+  login:"Přihlásit se", verifying:"Ověřuji…",
+  resend:"Poslat kód znovu", changeEmail:"Změnit e-mail",
+  noCode:"Kód nepřišel? Nejspíš tenhle e-mail diář nezaplatil, nebo je v něm překlep. Zkus e-mail, kterým jsi platila — kód chodí jen na zaplacený e-mail.",
+  buyTitle:"Diář ještě nemáš?",
+  buyText:"Koupíš ho za 199 Kč jednorázově na prodejní stránce. Po zaplacení se přihlásíš e-mailem, kterým jsi platila, a kód ti přijde e-mailem.",
+  buyBtn:"Koupit diář za 199 Kč",
+  help:"Potíže s přihlášením? Zaplatila jsi a kód nechodí, nebo si nejsi jistá e-mailem? Napiš Anně na {mail} a společně to vyřešíme. 🌱"},
+sk:{title:"Denník je zamknutý 🔐",
+  intro:"„Den po dni“ je platený denník za 199 Kč a odteraz sa otvára len po prihlásení. Prihlás sa prosím e-mailom, ktorým si denník zaplatila — pošleme ti naň 6-miestny kód, žiadne heslo. Kód sem prepíšeš a denník sa ti otvorí.",
+  kept:"Tvoje zápisy v tomto zariadení zostávajú uložené — zámok ich nemaže. Po prihlásení ich zase uvidíš a bezpečne sa zálohujú a synchronizujú ako dosiaľ.",
+  stay:"Toto zariadenie potom zostane prihlásené rok a denník na ňom funguje aj bez internetu.",
+  emailLbl:"E-mail, ktorým si denník zaplatila",
+  send:"Poslať prihlasovací kód", sending:"Posielam kód…",
+  codeSent:"Ak má e-mail {email} k denníku prístup, poslali sme naň 6-miestny kód. Platí 10 minút — pozri aj do spamu.",
+  codeLbl:"Kód z e-mailu", codePh:"6-miestny kód z e-mailu",
+  login:"Prihlásiť sa", verifying:"Overujem…",
+  resend:"Poslať kód znova", changeEmail:"Zmeniť e-mail",
+  noCode:"Kód neprišiel? Najskôr tento e-mail denník nezaplatil, alebo je v ňom preklep. Skús e-mail, ktorým si platila — kód chodí len na zaplatený e-mail.",
+  buyTitle:"Denník ešte nemáš?",
+  buyText:"Kúpiš ho za 199 Kč jednorazovo na predajnej stránke. Po zaplatení sa prihlásiš e-mailom, ktorým si platila, a kód ti príde e-mailom.",
+  buyBtn:"Kúpiť denník za 199 Kč",
+  help:"Problémy s prihlásením? Zaplatila si a kód nechodí, alebo si nie si istá e-mailom? Napíš Anne na {mail} a spoločne to vyriešime. 🌱"},
+en:{title:"The diary is locked 🔐",
+  intro:"“Den po dni” is a paid diary (199 CZK, one-off) and now opens only after signing in. Please sign in with the email you paid with — we will send a 6-digit code to it, no password needed. Type the code here and your diary will open.",
+  kept:"Your entries on this device stay saved — the lock does not delete them. After signing in you will see them again and they will back up and sync safely, just as before.",
+  stay:"This device then stays signed in for a year and the diary works on it even without internet.",
+  emailLbl:"Email you paid for the diary with",
+  send:"Send sign-in code", sending:"Sending the code…",
+  codeSent:"If {email} has access to the diary, we have sent a 6-digit code to it. It is valid for 10 minutes — please check your spam folder too.",
+  codeLbl:"Code from the email", codePh:"6-digit code from the email",
+  login:"Sign in", verifying:"Checking…",
+  resend:"Send the code again", changeEmail:"Change email",
+  noCode:"No code arrived? Most likely this email did not pay for the diary, or there is a typo in it. Try the email you paid with — the code is sent only to a paid email.",
+  buyTitle:"Don't have the diary yet?",
+  buyText:"You can buy it for a one-off 199 CZK on the sales page. After paying, sign in with the email you paid with and the code will arrive by email.",
+  buyBtn:"Buy the diary for 199 CZK",
+  help:"Trouble signing in? You paid but no code arrives, or you are not sure which email you used? Write to Anna at {mail} and we will sort it out together. 🌱"}
+};
+/* Chybové a informační hlášky přihlášení vznikají česky;
+   na zámku je ukážeme v jazyce zámku. */
+var LOCK_MSG_SK={
+"Zadej prosím platný e-mail, kterým jsi diář koupila.":"Zadaj prosím platný e-mail, ktorým si denník kúpila.",
+"Kód se nepodařilo poslat. Zkus to prosím za chvíli znovu.":"Kód sa nepodarilo poslať. Skús to prosím o chvíľu znova.",
+"Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu.":"Bez pripojenia kód nepošleme. Skontroluj internet a skús to znova.",
+"Kód má 6 číslic — najdeš ho v e-mailu, který jsme ti poslali.":"Kód má 6 číslic — nájdeš ho v e-maile, ktorý sme ti poslali.",
+"Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář zaplatila — a když sis jistá, že je správný, napiš Anně.":"Tento e-mail nemá k denníku prístup. Prihlás sa e-mailom, ktorým si denník zaplatila — a keď si si istá, že je správny, napíš Anne.",
+"Přihlášení se nepodařilo. Zkus to prosím znovu.":"Prihlásenie sa nepodarilo. Skús to prosím znova.",
+"Bez připojení se nepřihlásíme. Zkontroluj internet a zkus to znovu.":"Bez pripojenia sa neprihlásime. Skontroluj internet a skús to znova.",
+"Přihlášení na tomto zařízení vypršelo, diář se proto zamkl. Přihlas se prosím znovu — zápisy v zařízení zůstávají uložené a po přihlášení je zase uvidíš.":"Prihlásenie na tomto zariadení vypršalo, denník sa preto zamkol. Prihlás sa prosím znova — zápisy v zariadení zostávajú uložené a po prihlásení ich zase uvidíš.",
+"Odhlášeno. Diář je teď na tomto zařízení zamčený — zápisy zůstávají uložené a po novém přihlášení je zase uvidíš.":"Odhlásené. Denník je teraz na tomto zariadení zamknutý — zápisy zostávajú uložené a po novom prihlásení ich zase uvidíš.",
+"Kód nesouhlasí.":"Kód nesúhlasí.",
+"Kód vypršel, nech si poslat nový.":"Kód vypršal, nechaj si poslať nový.",
+"Kód už neplatí, nech si poslat nový.":"Kód už neplatí, nechaj si poslať nový.",
+"Neplatný kód.":"Neplatný kód.",
+"Příliš mnoho pokusů, nech si poslat nový kód.":"Príliš veľa pokusov, nechaj si poslať nový kód."};
+var LOCK_MSG_EN={
+"Zadej prosím platný e-mail, kterým jsi diář koupila.":"Please enter a valid email — the one you bought the diary with.",
+"Kód se nepodařilo poslat. Zkus to prosím za chvíli znovu.":"The code could not be sent. Please try again in a moment.",
+"Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu.":"We cannot send a code without a connection. Check your internet and try again.",
+"Kód má 6 číslic — najdeš ho v e-mailu, který jsme ti poslali.":"The code has 6 digits — you will find it in the email we sent you.",
+"Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář zaplatila — a když sis jistá, že je správný, napiš Anně.":"This email does not have access to the diary. Sign in with the email you paid with — and if you are sure it is the right one, write to Anna.",
+"Přihlášení se nepodařilo. Zkus to prosím znovu.":"Signing in failed. Please try again.",
+"Bez připojení se nepřihlásíme. Zkontroluj internet a zkus to znovu.":"We cannot sign you in without a connection. Check your internet and try again.",
+"Přihlášení na tomto zařízení vypršelo, diář se proto zamkl. Přihlas se prosím znovu — zápisy v zařízení zůstávají uložené a po přihlášení je zase uvidíš.":"The sign-in on this device has expired, so the diary has locked itself. Please sign in again — your entries stay saved on this device and you will see them again after signing in.",
+"Odhlášeno. Diář je teď na tomto zařízení zamčený — zápisy zůstávají uložené a po novém přihlášení je zase uvidíš.":"Signed out. The diary is now locked on this device — your entries stay saved and you will see them again after signing in.",
+"Kód nesouhlasí.":"The code does not match.",
+"Kód vypršel, nech si poslat nový.":"The code has expired, please request a new one.",
+"Kód už neplatí, nech si poslat nový.":"The code is no longer valid, please request a new one.",
+"Neplatný kód.":"Invalid code.",
+"Příliš mnoho pokusů, nech si poslat nový kód.":"Too many attempts, please request a new code."};
+function lockLang(){
+  var l="";
+  try{ l=localStorage.getItem(LOCK_LANG_KEY)||""; }catch(e){}
+  if(l!=="cs"&&l!=="sk"&&l!=="en")
+    l=(S&&S.profile&&S.profile.lang)||"cs";
+  return (l==="sk"||l==="en")?l:"cs";
+}
+function lockMsg(text,lang){
+  if(!text||lang==="cs") return text||"";
+  var dict=lang==="sk"?LOCK_MSG_SK:LOCK_MSG_EN;
+  return dict[text]||text;
+}
+function renderLock(){
+  var lang=lockLang(), T=LOCK_T[lang];
+  document.documentElement.setAttribute("lang",lang);
+  /* Nic z diáře nesmí být vidět ani ovladatelné. */
+  var nav=document.querySelector(".bottomnav");
+  if(nav) nav.style.display="none";
+  var tt=$("#todoTab"); if(tt) tt.style.display="none";
+  var fab=$("#seminkoFab"); if(fab) fab.style.display="none";
+  if(typeof seminkoState!=="undefined"&&seminkoState.open)
+    closeSeminkoPanel(false);
+  ["#searchOverlay","#settingsOverlay"].forEach(function(sel){
+    var o=$(sel); if(o) o.classList.remove("show");
+  });
+  closeDrawer(); closeModal();
+  if(!syncUi.email&&syncMeta.email) syncUi.email=syncMeta.email;
+  var hasData=!!(S&&S.profile&&S.profile.onboarded);
+  var langs=[["cs","Čeština"],["sk","Slovenčina"],["en","English"]]
+    .map(function(x){
+      return '<button class="chip'+(lang===x[0]?" on":"")
+        +'" data-action="lock-lang" data-v="'+x[0]+'" aria-pressed="'
+        +(lang===x[0])+'">'+x[1]+'</button>';
+    }).join("");
+  var form;
+  if(syncUi.step!=="code"){
+    form='<label class="lbl" style="margin-top:0" for="acctEmail">'+esc(T.emailLbl)+'</label>'
+      +'<input type="text" id="acctEmail" inputmode="email" autocomplete="email" placeholder="tvůj@email.cz" value="'+esc(syncUi.email)+'">'
+      +'<button class="btn btn-main" data-action="acct-request-code" style="width:100%;margin-top:12px"'+(syncUi.busy?" disabled":"")+'>'
+      +esc(syncUi.busy?T.sending:T.send)+'</button>';
+  }else{
+    form='<p class="small" style="margin:0 0 10px;line-height:1.55">'
+      +esc(T.codeSent.replace("{email}",syncUi.email))+'</p>'
+      +'<label class="lbl" style="margin-top:0" for="acctCode">'+esc(T.codeLbl)+'</label>'
+      +'<input type="text" id="acctCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="'+esc(T.codePh)+'" value="'+esc(syncUi.code)+'" style="text-align:center;font-size:1.3rem;letter-spacing:.35em">'
+      +'<button class="btn btn-main" data-action="acct-verify" style="width:100%;margin-top:12px"'+(syncUi.busy?" disabled":"")+'>'
+      +esc(syncUi.busy?T.verifying:T.login)+'</button>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'
+      +'<button class="btn btn-sm" data-action="acct-resend"'+(syncUi.busy?" disabled":"")+'>'+esc(T.resend)+'</button>'
+      +'<button class="btn btn-sm" data-action="acct-change-email">'+esc(T.changeEmail)+'</button></div>'
+      +'<p class="small dim" style="margin:12px 0 0;line-height:1.55">'+esc(T.noCode)+'</p>';
+  }
+  setHTML($("#app"),
+    '<div data-no-i18n style="max-width:560px;margin:0 auto;padding-top:18px">'
+    +'<div style="text-align:center">'+seminkoSVG(110)
+    +'<h1 style="font-size:2rem;margin:10px 0 4px">Den po dni</h1>'
+    +'<p class="dim" style="font-weight:800;margin:0">'+esc(T.title)+'</p></div>'
+    +'<div class="chips" style="justify-content:center;margin:16px 0 4px">'+langs+'</div>'
+    +'<div class="card washi" style="margin-top:14px">'
+    +(syncUi.error?'<p class="sync-msg sync-err" role="alert">'+esc(lockMsg(syncUi.error,lang))+'</p>':"")
+    +(syncUi.info?'<p class="sync-msg sync-ok">'+esc(lockMsg(syncUi.info,lang))+'</p>':"")
+    +'<p style="line-height:1.65;margin:0 0 10px">'+esc(T.intro)+'</p>'
+    +(hasData?'<p style="line-height:1.65;margin:0 0 10px"><b>'+esc(T.kept)+'</b></p>':"")
+    +form
+    +'<p class="small dim" style="margin:14px 0 0;line-height:1.55">'+esc(T.stay)+'</p>'
+    +'</div>'
+    +'<div class="card" style="margin-top:16px"><h3 style="margin-top:0">🌱 '+esc(T.buyTitle)+'</h3>'
+    +'<p style="line-height:1.65;margin:0 0 12px">'+esc(T.buyText)+'</p>'
+    +'<a class="btn btn-gold" href="'+LOCK_BUY_URL+'" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">'+esc(T.buyBtn)+'</a>'
+    +'<p class="small" style="margin:14px 0 0;line-height:1.6">'
+    +esc(T.help.replace("{mail}",REVIEW_EMAIL)).replace(esc(REVIEW_EMAIL),
+      '<a href="mailto:'+REVIEW_EMAIL+'">'+esc(REVIEW_EMAIL)+'</a>')
+    +'</p></div>'
+    +'<p class="small dim" style="text-align:center;font-weight:700;margin:16px 0 8px">Den po dni · '+APP_VERSION+'</p>'
+    +'</div>');
 }
 
 /* ---------- sekce v nastavení ---------- */
@@ -8054,7 +8232,7 @@ function accountCardHTML(){
   if(syncUi.info)
     html+='<p class="sync-msg sync-ok">'+esc(syncUi.info)+'</p>';
   if(!syncLoggedIn()){
-    html+='<p style="line-height:1.6;margin:0 0 10px">Toto je aktualizace tvého diáře a je zdarma — nic navíc neplatíš. Stačí se přihlásit e-mailem, kterým jsi diář zaplatila: pošleme ti na něj kód (žádné heslo) a ten sem opíšeš. Po přihlášení budeš moct diář používat na více zařízeních, třeba na telefonu i počítači, zápisy se mezi nimi budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Zápisy se pak zálohují i na server, takže o ně nepřijdeš ani při změně telefonu. Přihlášení je dobrovolné — bez něj diář funguje dál jako dosud, jen v tomto zařízení. Toto zařízení pak zůstane přihlášené rok.</p>';
+    html+='<p style="line-height:1.6;margin:0 0 10px">Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila: pošleme ti na něj kód (žádné heslo) a ten sem opíšeš. Po přihlášení budeš moct diář používat na více zařízeních, třeba na telefonu i počítači, zápisy se mezi nimi budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Zápisy se zálohují i na server, takže o ně nepřijdeš ani při změně telefonu. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.</p>';
     if(syncUi.step!=="code"){
       html+='<label class="lbl" style="margin-top:0">E-mail, kterým jsi diář zaplatila</label>'
         +'<input type="text" id="acctEmail" inputmode="email" autocomplete="email" placeholder="tvůj@email.cz" value="'+esc(syncUi.email)+'">'
@@ -8085,7 +8263,7 @@ function accountCardHTML(){
       +'<button class="btn btn-main" data-action="acct-sync-now"'+(syncUi.busy?" disabled":"")+'>'
       +(syncUi.busy?"Synchronizuji…":"🔄 Synchronizovat teď")+'</button>'
       +'<button class="btn" data-action="acct-logout">Odhlásit toto zařízení</button></div>'
-      +'<p class="small dim" style="margin:10px 0 0;line-height:1.55">Odhlášením se zápisy z tohoto zařízení nesmažou — jen se přestanou zálohovat a synchronizovat.</p>'
+      +'<p class="small dim" style="margin:10px 0 0;line-height:1.55">Odhlášením se diář na tomto zařízení zamkne a zápisy se přestanou zálohovat a synchronizovat — nesmažou se, po novém přihlášení je zase uvidíš.</p>'
       +'<div style="border-top:2px dashed var(--border);margin-top:14px;padding-top:12px"><b>🔔 Připomínky</b>';
     if(syncMeta.pushOn){
       html+='<p class="small" style="margin:5px 0 10px;line-height:1.55">Připomínky jsou na tomto zařízení <b>zapnuté</b>. Čas a další volby si nastavíš níže.</p>'
@@ -8126,7 +8304,7 @@ function acctRequestCode(){
     var inp=$("#acctCode"); if(inp) inp.focus();
   }).catch(function(){
     syncUi.busy=false;
-    syncUi.error="Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu — diář mezitím funguje dál v tomto zařízení.";
+    syncUi.error="Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu.";
     syncRefreshUI();
   });
 }
@@ -8158,7 +8336,7 @@ function acctVerify(){
     }else{
       var msg=(r.data&&r.data.error)||"Přihlášení se nepodařilo. Zkus to prosím znovu.";
       if(/nemá k diáři přístup/.test(msg))
-        msg="Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář koupila — a když sis jistá, že je správný, napiš Anně.";
+        msg="Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář zaplatila — a když sis jistá, že je správný, napiš Anně.";
       syncUi.error=msg;
       syncRefreshUI();
     }
@@ -8177,8 +8355,9 @@ function acctLogout(){
       syncMeta.lastSyncAt=null; syncMeta.pushOn=false;
       syncMeta.remindersHash=null; syncMeta.inviteDismissed=true; syncSaveMeta();
       syncUi.busy=false; syncUi.step="email"; syncUi.code=""; syncUi.conflict=null;
-      syncUi.status=""; syncUi.info="Odhlášeno. Zápisy zůstávají v tomto zařízení.";
-      toast("Odhlášeno. Zápisy zůstávají tady. 🌱");
+      var so=$("#settingsOverlay"); if(so) so.classList.remove("show");
+      syncUi.status=""; syncUi.info="Odhlášeno. Diář je teď na tomto zařízení zamčený — zápisy zůstávají uložené a po novém přihlášení je zase uvidíš.";
+      toast("Odhlášeno. Diář je zamčený, zápisy zůstávají tady. 🌱");
       render(); syncRefreshUI();
     });
   };
@@ -8622,6 +8801,53 @@ function syncInit(){
     checkPushStatus(false);
   }
 }
+
+/* Překlady povinného přihlášení (3.2) pro nastavení a novinky;
+   texty samotného zámku mají vlastní slovník LOCK_T výše. */
+Object.assign(I18N_SK,{
+"Přihlášení je teď povinné":"Prihlásenie je teraz povinné",
+"diář se otevře až po přihlášení e-mailem, kterým jsi ho zaplatila, a kódem z e-mailu (žádné heslo). Přeposlaný odkaz bez zaplaceného e-mailu už nestačí, takže tvůj diář zůstává jen tvůj. Zápisy v tomto zařízení se při přihlášení nemaží — po přihlášení se bezpečně zálohují a synchronizují jako dosud. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.":
+"denník sa otvorí až po prihlásení e-mailom, ktorým si ho zaplatila, a kódom z e-mailu (žiadne heslo). Preposlaný odkaz bez zaplateného e-mailu už nestačí, takže tvoj denník zostáva len tvoj. Zápisy v tomto zariadení sa pri prihlásení nemažu — po prihlásení sa bezpečne zálohujú a synchronizujú ako dosiaľ. Toto zariadenie potom zostane prihlásené rok a denník na ňom funguje aj bez internetu.",
+"Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila: pošleme ti na něj kód (žádné heslo) a ten sem opíšeš. Po přihlášení budeš moct diář používat na více zařízeních, třeba na telefonu i počítači, zápisy se mezi nimi budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Zápisy se zálohují i na server, takže o ně nepřijdeš ani při změně telefonu. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.":
+"Denník sa otvára len po prihlásení e-mailom, ktorým si ho zaplatila: pošleme ti naň kód (žiadne heslo) a ten sem prepíšeš. Po prihlásení budeš môcť denník používať na viacerých zariadeniach, napríklad na telefóne aj počítači, zápisy sa medzi nimi budú samy synchronizovať a budeš si môcť zapnúť notifikácie s pripomienkami. Zápisy sa zálohujú aj na server, takže o ne neprídeš ani pri zmene telefónu. Toto zariadenie potom zostane prihlásené rok a denník na ňom funguje aj bez internetu.",
+"Odhlášením se diář na tomto zařízení zamkne a zápisy se přestanou zálohovat a synchronizovat — nesmažou se, po novém přihlášení je zase uvidíš.":
+"Odhlásením sa denník na tomto zariadení zamkne a zápisy sa prestanú zálohovať a synchronizovať — nezmažú sa, po novom prihlásení ich zase uvidíš.",
+"Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář zaplatila — a když sis jistá, že je správný, napiš Anně.":
+"Tento e-mail nemá k denníku prístup. Prihlás sa e-mailom, ktorým si denník zaplatila — a keď si si istá, že je správny, napíš Anne.",
+"Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu.":
+"Bez pripojenia kód nepošleme. Skontroluj internet a skús to znova."
+});
+Object.assign(I18N_EN,{
+"Přihlášení je teď povinné":"Signing in is now required",
+"diář se otevře až po přihlášení e-mailem, kterým jsi ho zaplatila, a kódem z e-mailu (žádné heslo). Přeposlaný odkaz bez zaplaceného e-mailu už nestačí, takže tvůj diář zůstává jen tvůj. Zápisy v tomto zařízení se při přihlášení nemaží — po přihlášení se bezpečně zálohují a synchronizují jako dosud. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.":
+"the diary now opens only after signing in with the email you paid with and a code from that email (no password). A forwarded link without a paid email is no longer enough, so your diary stays yours alone. Entries on this device are not deleted when you sign in — after signing in they back up and sync safely, just as before. This device then stays signed in for a year and the diary works on it even without internet.",
+"Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila: pošleme ti na něj kód (žádné heslo) a ten sem opíšeš. Po přihlášení budeš moct diář používat na více zařízeních, třeba na telefonu i počítači, zápisy se mezi nimi budou samy synchronizovat a budeš si moct zapnout notifikace s připomínkami. Zápisy se zálohují i na server, takže o ně nepřijdeš ani při změně telefonu. Toto zařízení pak zůstane přihlášené rok a diář na něm funguje i bez internetu.":
+"The diary opens only after signing in with the email you paid with: we send a code to it (no password) and you type it here. After signing in you can use the diary on several devices, such as your phone and computer, entries will sync between them on their own and you can turn on reminder notifications. Entries also back up to the server, so you will not lose them even if you change phones. This device then stays signed in for a year and the diary works on it even without internet.",
+"Odhlášením se diář na tomto zařízení zamkne a zápisy se přestanou zálohovat a synchronizovat — nesmažou se, po novém přihlášení je zase uvidíš.":
+"Signing out locks the diary on this device and entries stop backing up and syncing — they are not deleted, and you will see them again after signing in.",
+"Tento e-mail nemá k diáři přístup. Přihlas se e-mailem, kterým jsi diář zaplatila — a když sis jistá, že je správný, napiš Anně.":
+"This email does not have access to the diary. Sign in with the email you paid with — and if you are sure it is the right one, write to Anna.",
+"Bez připojení kód nepošleme. Zkontroluj internet a zkus to znovu.":
+"We cannot send a code without a connection. Check your internet and try again."
+});
+
+/* Překlady soukromí a úvodu po povinném přihlášení (3.2). */
+Object.assign(I18N_SK,{
+"Jsi přihlášená e-mailem, kterým jsi diář zaplatila, takže je jen tvůj. Zápisy se ukládají do tohoto zařízení a zálohují i na server (Cloudflare), aby se synchronizovaly mezi tvými zařízeními a nepřišla jsi o ně ani při změně telefonu. Soubor zálohy je jistota navíc, proto ti jednou za měsíc připomenu jeho stažení.":
+"Si prihlásená e-mailom, ktorým si denník zaplatila, takže je len tvoj. Zápisy sa ukladajú do tohto zariadenia a zálohujú aj na server (Cloudflare), aby sa synchronizovali medzi tvojimi zariadeniami a neprišla si o ne ani pri zmene telefónu. Súbor zálohy je istota navyše, preto ti raz za mesiac pripomeniem jeho stiahnutie.",
+"Diář se otevírá jen po přihlášení zaplaceným e-mailem a zápisy se ukládají do tohoto zařízení a zálohují i na server. Záloha je jeden soubor se všemi tvými zápisy. Stáhni si ji jednou za měsíc a ulož třeba do e-mailu. Při změně telefonu ji tady zase nahraješ a diář pokračuje, kde skončil.":
+"Denník sa otvára len po prihlásení zaplateným e-mailom a zápisy sa ukladajú do tohto zariadenia a zálohujú aj na server. Záloha je jeden súbor so všetkými tvojimi zápismi. Stiahni si ju raz za mesiac a ulož napríklad do e-mailu. Pri zmene telefónu ju tu zase nahráš a denník pokračuje, kde skončil.",
+"Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila — bez hesla, kódem z e-mailu, který posílá služba Resend. Po přihlášení se zápisy zálohují i na server (Cloudflare) a synchronizují mezi tvými zařízeními. Na serveru je uložený tvůj e-mail, data diáře, připomínky a odběr notifikací — jen proto, aby přihlášení, synchronizace a připomínky fungovaly.":
+"Denník sa otvára len po prihlásení e-mailom, ktorým si ho zaplatila — bez hesla, kódom z e-mailu, ktorý posiela služba Resend. Po prihlásení sa zápisy zálohujú aj na server (Cloudflare) a synchronizujú medzi tvojimi zariadeniami. Na serveri je uložený tvoj e-mail, dáta denníka, pripomienky a odber notifikácií — len preto, aby prihlásenie, synchronizácia a pripomienky fungovali."
+});
+Object.assign(I18N_EN,{
+"Jsi přihlášená e-mailem, kterým jsi diář zaplatila, takže je jen tvůj. Zápisy se ukládají do tohoto zařízení a zálohují i na server (Cloudflare), aby se synchronizovaly mezi tvými zařízeními a nepřišla jsi o ně ani při změně telefonu. Soubor zálohy je jistota navíc, proto ti jednou za měsíc připomenu jeho stažení.":
+"You are signed in with the email you paid with, so the diary is yours alone. Entries are saved on this device and also backed up to the server (Cloudflare) so they sync between your devices and you will not lose them even if you change phones. A backup file is extra peace of mind, so I will remind you to download one once a month.",
+"Diář se otevírá jen po přihlášení zaplaceným e-mailem a zápisy se ukládají do tohoto zařízení a zálohují i na server. Záloha je jeden soubor se všemi tvými zápisy. Stáhni si ji jednou za měsíc a ulož třeba do e-mailu. Při změně telefonu ji tady zase nahraješ a diář pokračuje, kde skončil.":
+"The diary opens only after signing in with a paid email, and entries are saved on this device and also backed up to the server. A backup is one file with all your entries. Download it once a month and keep it, for example, in your email. When you change phones, upload it here again and the diary continues where it left off.",
+"Diář se otevírá jen po přihlášení e-mailem, kterým jsi ho zaplatila — bez hesla, kódem z e-mailu, který posílá služba Resend. Po přihlášení se zápisy zálohují i na server (Cloudflare) a synchronizují mezi tvými zařízeními. Na serveru je uložený tvůj e-mail, data diáře, připomínky a odběr notifikací — jen proto, aby přihlášení, synchronizace a připomínky fungovaly.":
+"The diary opens only after signing in with the email you paid with — no password, just a code from your email, sent by Resend. After signing in, entries also back up to the server (Cloudflare) and sync between your devices. The server stores your email, diary data, reminders and notification subscription — only so that signing in, sync and reminders can work."
+});
 
 /* Překlady voleb připomínek (čas ráno, večer předem, ranní shrnutí). */
 Object.assign(I18N_SK,{
@@ -9156,6 +9382,12 @@ function setHTML(container,html){
 
 function render(){
   applyTheme();
+  /* 3.2: bez přihlášení (platného tokenu v tomto zařízení)
+     se diář neotevře — jen přihlašovací obrazovka. Data
+     v zařízení se přitom nijak nemažou ani nepřepisují. */
+  if(typeof syncLoggedIn==="function"&&!syncLoggedIn()){
+    renderLock(); return;
+  }
   seminkoFabSync();
   if(!S.profile.onboarded){ renderOnboarding(); return; }
   document.querySelector(".bottomnav").style.display="";
@@ -9437,6 +9669,11 @@ document.addEventListener("click",function(ev){
     return;
   }
   var a=el.dataset.action, k=todayKey();
+  /* 3.2 zámek: bez přihlášení fungují jen akce přihlášení
+     a volba jazyka zámku, nic z diáře. */
+  if(typeof syncLoggedIn==="function"&&!syncLoggedIn()&&
+     ["acct-request-code","acct-resend","acct-verify",
+      "acct-change-email","lock-lang"].indexOf(a)<0) return;
   switch(a){
     case "tab": ui.tab=el.dataset.tab; render(); window.scrollTo({top:0,behavior:"instant"}); break;
     case "toggle-section": toggleSection(el.closest("[data-collapse]")); break;
@@ -10231,7 +10468,11 @@ document.addEventListener("click",function(ev){
     case "acct-verify": acctVerify(); break;
     case "acct-change-email":
       syncUi.step="email"; syncUi.code=""; syncUi.error=""; syncUi.info="";
-      renderSettingsKeepScroll(); break;
+      if(!syncLoggedIn()) render(); else renderSettingsKeepScroll(); break;
+    case "lock-lang":
+      try{ localStorage.setItem(LOCK_LANG_KEY,el.dataset.v); }catch(e){}
+      if(ui.ob) ui.ob.lang=el.dataset.v;
+      render(); break;
     case "acct-logout": acctLogout(); break;
     case "acct-sync-now": syncNow(true); break;
     case "acct-push-on": acctPushOn(); break;
@@ -10315,7 +10556,10 @@ document.addEventListener("change",function(ev){
   }
   toast("Vlastní barva motivu uložená. 🎨");
 });
-$("#todoTab").addEventListener("click",openDrawer);
+$("#todoTab").addEventListener("click",function(){
+  if(typeof syncLoggedIn==="function"&&!syncLoggedIn()) return;
+  openDrawer();
+});
 $("#scrim").addEventListener("click",closeDrawer);
 $("#modalWrap").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
 $("#importFile").addEventListener("change",function(){
