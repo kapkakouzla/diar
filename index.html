@@ -7994,7 +7994,8 @@ function syncApi(path,opts){
   if(token&&opts.auth!==false) headers["Authorization"]="Bearer "+token;
   return fetch(SYNC_API+path,{
     method:opts.method||"GET",headers:headers,
-    body:opts.body!=null?JSON.stringify(opts.body):undefined
+    body:opts.body!=null?JSON.stringify(opts.body):undefined,
+    keepalive:!!opts.keepalive
   }).then(function(res){
     return res.text().then(function(text){
       var data=null; try{ data=text?JSON.parse(text):null; }catch(e){}
@@ -8502,7 +8503,7 @@ function syncOnLocalChange(){
   syncMeta.lastLocalChangeAt=Date.now(); syncSaveMeta();
   if(syncLoggedIn()){
     scheduleSyncPush(3000);
-    scheduleReminders(15000);
+    scheduleReminders(1200);
   }
 }
 function downloadStateFile(state,suffix){
@@ -8578,7 +8579,7 @@ function buildReminders(){
   var T=reminderTexts(),now=new Date(),horizon=addDays(now,60),out=[];
   var prefs=reminderPrefs(),mp=prefs.morning.split(":"),mh=+mp[0],mm=+mp[1];
   function add(id,when,title,body){
-    if(when>now&&when<=horizon&&title)
+    if(when>new Date(now.getTime()-5*60000)&&when<=horizon&&title)
       out.push({id:id,at:isoWithOffset(when),title:title.slice(0,120),
         body:(body||"").slice(0,300)});
   }
@@ -8644,7 +8645,7 @@ function sendReminders(force){
   var list=buildReminders();
   var hash=syncHashOf(list);
   if(!force&&hash===syncMeta.remindersHash) return Promise.resolve(true);
-  return syncApi("/api/reminders",{method:"PUT",body:{reminders:list}})
+  return syncApi("/api/reminders",{method:"PUT",keepalive:true,body:{reminders:list}})
   .then(function(r){
     if(r.status===200){
       syncMeta.remindersHash=hash; syncMeta.remindersSentAt=Date.now();
@@ -8656,7 +8657,7 @@ function sendReminders(force){
 function scheduleReminders(delay){
   if(!syncLoggedIn()) return;
   clearTimeout(syncTimers.reminders);
-  syncTimers.reminders=setTimeout(function(){ sendReminders(false); },delay||15000);
+  syncTimers.reminders=setTimeout(function(){ sendReminders(false); },delay||1200);
 }
 
 /* ---------- push notifikace ---------- */
@@ -8787,8 +8788,12 @@ window.addEventListener("online",function(){
   if(syncLoggedIn()){ syncNow(false); sendReminders(false); }
 });
 document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden"&&syncLoggedIn()) sendReminders(false);
   if(document.visibilityState==="visible"&&syncLoggedIn()&&
      Date.now()-syncLastCheck>60000) syncNow(false);
+});
+window.addEventListener("pagehide",function(){
+  if(syncLoggedIn()) sendReminders(false);
 });
 function syncInit(){
   window.__syncReady=true;
@@ -8796,8 +8801,8 @@ function syncInit(){
   syncPing();
   if(syncLoggedIn()){
     syncNow(false);
-    if(!syncMeta.remindersSentAt||
-       Date.now()-syncMeta.remindersSentAt>7*86400000) sendReminders(true);
+    sendReminders(!syncMeta.remindersSentAt||
+       Date.now()-syncMeta.remindersSentAt>7*86400000);
     checkPushStatus(false);
   }
 }

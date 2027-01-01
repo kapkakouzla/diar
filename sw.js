@@ -10,7 +10,7 @@
    ani instalace by nefungovaly. */
 "use strict";
 
-var CACHE = "den-po-dni-v3.2-pwa";
+var CACHE = "den-po-dni-v3.2.2-pwa";
 /* Kořen diáře: složka, ve které leží sw.js i index.html
    (na GitHub Pages třeba https://kapkakouzla.github.io/diar/). */
 var ROOT = self.registration.scope;
@@ -141,12 +141,13 @@ self.addEventListener("push", function (event) {
     body: data.body || "",
     icon: ROOT + "icon-192.png",
     badge: ROOT + "icon-192.png",
-    data: { url: data.url || ROOT }
+    data: { url: (!data.url || data.url === "/") ? "https://diar.kapkakouzla.cz/app/" : data.url }
   }));
 });
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
-  var url = (event.notification.data && event.notification.data.url) || ROOT;
+  var url = (event.notification.data && event.notification.data.url) || "https://diar.kapkakouzla.cz/app/";
+  if (url === "/") url = "https://diar.kapkakouzla.cz/app/";
   event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
     for (var i = 0; i < list.length; i++) {
       if (list[i].url.indexOf(ROOT) === 0 && "focus" in list[i]) return list[i].focus();
